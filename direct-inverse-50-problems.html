@@ -1,0 +1,1223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Direct &amp; Inverse Proportion — 50 Practice Problems | Cambridge Stage 8</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800&family=Poppins:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0b1220; --bg2:#0e1729;
+  --card:rgba(255,255,255,.045); --card2:rgba(255,255,255,.07);
+  --line:rgba(148,163,184,.18);
+  --cyan:#22d3ee; --purple:#a78bfa; --pink:#f472b6; --green:#34d399; --amber:#fbbf24; --red:#f87171;
+  --text:#e6edf7; --muted:#94a3b8; --soft:#cbd5e1;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{
+  font-family:'Inter',system-ui,'Segoe UI',Arial,sans-serif;
+  background:var(--bg); color:var(--text); overflow:hidden;
+}
+body::before{
+  content:""; position:fixed; inset:0; z-index:0; pointer-events:none;
+  background:
+    radial-gradient(700px 420px at 12% -8%, rgba(34,211,238,.14), transparent 60%),
+    radial-gradient(760px 480px at 88% 108%, rgba(167,139,250,.13), transparent 60%),
+    radial-gradient(520px 320px at 80% -10%, rgba(244,114,182,.09), transparent 60%),
+    linear-gradient(180deg,#0b1220 0%,#0d1526 55%,#0b1220 100%);
+}
+body::after{
+  content:""; position:fixed; inset:0; z-index:0; pointer-events:none; opacity:.5;
+  background-image:linear-gradient(rgba(148,163,184,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(148,163,184,.05) 1px,transparent 1px);
+  background-size:44px 44px;
+  mask-image:radial-gradient(900px 600px at 50% 40%, #000 30%, transparent 100%);
+}
+#app{height:100vh;display:flex;flex-direction:column;position:relative;z-index:1}
+
+/* ---------- header / footer ---------- */
+header.top{
+  display:flex;align-items:center;gap:14px;padding:11px 22px;flex-wrap:wrap;
+  border-bottom:1px solid var(--line);background:rgba(11,18,32,.72);backdrop-filter:blur(10px);z-index:30;
+}
+.brand{font-family:'Orbitron','Poppins',sans-serif;font-weight:800;font-size:15.5px;letter-spacing:1.5px;
+  background:linear-gradient(90deg,#22d3ee,#a78bfa,#f472b6);-webkit-background-clip:text;background-clip:text;color:transparent;white-space:nowrap}
+.brand small{font-family:'Inter',sans-serif;font-weight:600;font-size:11px;letter-spacing:2px;color:var(--muted);-webkit-text-fill-color:var(--muted)}
+.spacer{flex:1}
+#hdrName{display:none}
+#progressWrap{height:4px;background:rgba(148,163,184,.12);z-index:30;position:relative}
+#progressFill{height:100%;width:0;border-radius:0 99px 99px 0;
+  background:linear-gradient(90deg,#22d3ee,#a78bfa,#f472b6);box-shadow:0 0 10px rgba(34,211,238,.7);transition:width .35s ease}
+footer.nav{
+  display:flex;align-items:center;gap:12px;padding:9px 20px;flex-wrap:wrap;
+  border-top:1px solid var(--line);background:rgba(11,18,32,.72);backdrop-filter:blur(10px);z-index:30;
+}
+#dots{display:flex;gap:7px;flex-wrap:wrap}
+.dot{width:10px;height:10px;border-radius:50%;background:rgba(148,163,184,.3);cursor:pointer;transition:.2s;border:none;padding:0}
+.dot:hover{background:rgba(148,163,184,.6)}
+.dot.on{background:var(--cyan);box-shadow:0 0 8px rgba(34,211,238,.9);transform:scale(1.3)}
+#counter{font-family:'Poppins',sans-serif;font-size:13px;color:var(--muted);min-width:64px;text-align:center}
+.kbd{border:1px solid var(--line);border-radius:6px;padding:1px 7px;font-size:11.5px;background:rgba(255,255,255,.05);color:var(--muted)}
+.kbd-hint{display:flex;align-items:center;gap:5px;color:var(--muted);font-size:11.5px}
+
+/* ---------- slides ---------- */
+main#stage{flex:1;position:relative;overflow:hidden}
+.slide{position:absolute;inset:0;display:none;overflow-y:auto;padding:26px 26px 22px;scrollbar-width:thin;scrollbar-color:rgba(148,163,184,.3) transparent}
+.slide.active{display:block;animation:slideIn .45s ease}
+.slide-inner{max-width:1150px;margin:0 auto}
+@keyframes slideIn{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+
+/* ---------- typography & atoms ---------- */
+h2.slide-title{font-family:'Poppins',sans-serif;font-weight:700;font-size:clamp(22px,3vw,30px);margin-bottom:6px;
+  background:linear-gradient(90deg,#a5f3fc,#c4b5fd);-webkit-background-clip:text;background-clip:text;color:transparent}
+.slide-sub{color:var(--muted);font-size:15px;margin-bottom:18px;max-width:860px}
+.neon-title{
+  font-family:'Orbitron','Poppins',sans-serif;font-weight:800;letter-spacing:4px;
+  font-size:clamp(34px,6.2vw,66px);line-height:1.08;text-align:center;
+  background:linear-gradient(90deg,#22d3ee 0%,#a78bfa 50%,#f472b6 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 0 22px rgba(139,92,246,.45));
+}
+.lead{color:var(--soft);font-size:clamp(15px,1.6vw,17.5px);line-height:1.65}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px;box-shadow:0 10px 40px rgba(0,0,0,.35)}
+.card.glow-c{border-color:rgba(34,211,238,.35);box-shadow:0 0 24px rgba(34,211,238,.12),0 10px 40px rgba(0,0,0,.35)}
+.card.glow-p{border-color:rgba(167,139,250,.35);box-shadow:0 0 24px rgba(167,139,250,.12),0 10px 40px rgba(0,0,0,.35)}
+.chip{display:inline-flex;align-items:center;gap:7px;padding:7px 14px;border-radius:999px;border:1px solid var(--line);
+  background:rgba(255,255,255,.04);font-size:13.5px;color:var(--soft);font-weight:500}
+.chip.accent{border-color:rgba(34,211,238,.45);color:#a5f3fc;background:rgba(34,211,238,.07)}
+.chip.purp{border-color:rgba(167,139,250,.45);color:#ddd6fe;background:rgba(167,139,250,.08)}
+.chip-row{display:flex;gap:10px;flex-wrap:wrap}
+.formula{
+  font-family:'Orbitron',monospace;font-weight:600;letter-spacing:3px;text-align:center;
+  font-size:clamp(26px,4vw,44px);
+  background:linear-gradient(90deg,#22d3ee,#a78bfa,#f472b6);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.mt{margin-top:16px}.mt-s{margin-top:10px}.mb{margin-bottom:16px}
+.center{text-align:center}
+.big{font-size:clamp(17px,1.9vw,20px);font-weight:600}
+.muted{color:var(--muted)}
+.hl-c{color:#67e8f9;font-weight:600}.hl-p{color:#c4b5fd;font-weight:600}.hl-k{color:#fbbf24;font-weight:600}.hl-g{color:#6ee7b7;font-weight:600}
+
+/* ---------- buttons & inputs ---------- */
+.btn{
+  font-family:'Poppins',sans-serif;font-weight:600;font-size:15px;border-radius:14px;padding:11px 22px;
+  cursor:pointer;border:1px solid transparent;color:var(--text);transition:.2s;background:rgba(255,255,255,.06);
+}
+.btn:hover{transform:translateY(-2px)}
+.btn:active{transform:translateY(0)}
+.btn.primary{background:linear-gradient(135deg,rgba(34,211,238,.25),rgba(167,139,250,.25));border-color:rgba(34,211,238,.5);box-shadow:0 0 18px rgba(34,211,238,.22)}
+.btn.primary:hover{box-shadow:0 0 26px rgba(34,211,238,.4)}
+.btn.success{background:linear-gradient(135deg,rgba(52,211,153,.25),rgba(34,211,238,.15));border-color:rgba(52,211,153,.5)}
+.btn.pink{background:linear-gradient(135deg,rgba(244,114,182,.22),rgba(167,139,250,.18));border-color:rgba(244,114,182,.5)}
+.btn.ghost{background:transparent;border-color:var(--line);color:var(--muted)}
+.btn.ghost:hover{color:var(--text);border-color:rgba(148,163,184,.4)}
+.btn.sm{padding:8px 15px;font-size:13.5px;border-radius:11px}
+.btn:disabled{opacity:.4;cursor:not-allowed;transform:none}
+.input{
+  background:rgba(2,6,23,.65);border:1px solid var(--line);border-radius:12px;color:var(--text);
+  padding:12px 14px;font-size:16px;font-family:'Inter',sans-serif;outline:none;transition:.2s;width:170px;
+}
+.input:focus{border-color:var(--cyan);box-shadow:0 0 0 3px rgba(34,211,238,.15)}
+textarea.input{width:100%;resize:vertical;min-height:64px;font-size:14.5px}
+.err{color:var(--red);font-size:13.5px;margin-top:8px;min-height:18px}
+.shake{animation:shake .4s}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
+.pop{animation:pop .45s ease}
+@keyframes pop{0%{transform:scale(.6);opacity:0}70%{transform:scale(1.12)}100%{transform:scale(1);opacity:1}}
+
+/* ---------- tables ---------- */
+table.nice{width:100%;border-collapse:collapse;font-size:15px}
+.nice th{background:rgba(34,211,238,.10);color:#a5f3fc;font-family:'Poppins',sans-serif;font-weight:600;padding:10px 12px;border-bottom:1px solid var(--line);font-size:14px}
+.nice td{padding:10px 12px;text-align:center;border-bottom:1px dashed rgba(148,163,184,.16);color:var(--soft)}
+.nice tr:last-child td{border-bottom:none}
+.nice .rowhead{color:var(--text);font-weight:600;background:rgba(167,139,250,.08)}
+.ratio-cell{cursor:pointer;font-weight:700;color:var(--amber);user-select:none;transition:.2s}
+.ratio-cell:hover{background:rgba(251,191,36,.08)}
+.ratio-cell.revealed{color:var(--amber)}
+.alert{border:1px solid rgba(251,191,36,.4);background:rgba(251,191,36,.08);border-radius:16px;padding:15px 18px;font-size:14.5px;line-height:1.6;color:#fde68a}
+.hintbox{border:1px solid rgba(244,114,182,.4);background:rgba(244,114,182,.08);border-radius:16px;padding:15px 18px;font-size:14.5px;line-height:1.6;color:#fbcfe8}
+.infobox{border:1px solid rgba(34,211,238,.4);background:rgba(34,211,238,.07);border-radius:16px;padding:15px 18px;font-size:14.5px;line-height:1.6;color:#a5f3fc}
+
+/* ---------- flip cards ---------- */
+.flip{perspective:1100px;cursor:pointer;min-height:200px}
+.flip-inner{position:relative;width:100%;height:100%;min-height:200px;transition:transform .65s cubic-bezier(.4,.1,.2,1);transform-style:preserve-3d}
+.flip.flipped .flip-inner{transform:rotateY(180deg)}
+.flip-face{
+  position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:18px;
+  border:1px solid var(--line);background:var(--card);padding:16px;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;text-align:center;gap:8px;
+}
+.flip-face .ico{font-size:38px;filter:drop-shadow(0 0 10px rgba(34,211,238,.5))}
+.flip-face h3{font-family:'Poppins',sans-serif;font-size:16.5px;font-weight:600}
+.flip-face .tap{color:var(--muted);font-size:12px;margin-top:4px}
+.flip-back{transform:rotateY(180deg);background:linear-gradient(160deg,rgba(34,211,238,.12),rgba(167,139,250,.12));border-color:rgba(34,211,238,.35);font-size:14px;line-height:1.6;color:var(--soft);justify-content:flex-start;padding-top:20px}
+.flip-back b{color:#a5f3fc}
+
+/* ---------- quiz ---------- */
+.jump{
+  width:40px;height:40px;border-radius:11px;border:1px solid var(--line);background:rgba(255,255,255,.05);
+  color:var(--soft);font-family:'Poppins',sans-serif;font-weight:600;font-size:14.5px;cursor:pointer;transition:.2s;position:relative;
+}
+.jump:hover{border-color:rgba(34,211,238,.6)}
+.jump.cur{border-color:var(--cyan);box-shadow:0 0 12px rgba(34,211,238,.55);color:#a5f3fc}
+.jump.ok{background:rgba(52,211,153,.2);border-color:rgba(52,211,153,.55);color:#6ee7b7}
+.jump.no{background:rgba(248,113,113,.16);border-color:rgba(248,113,113,.5);color:#fca5a5}
+.jump.seen{background:rgba(167,139,250,.18);border-color:rgba(167,139,250,.55);color:#ddd6fe}
+.jump.tried{background:rgba(251,191,36,.14);border-color:rgba(251,191,36,.45);color:#fde68a}
+.fb{font-size:15px;font-weight:600;min-height:22px;margin-top:10px}
+.fb.good{color:#6ee7b7}.fb.bad{color:#fca5a5}.fb.info{color:#93c5fd}
+.sol{border-left:3px solid var(--purple);background:rgba(167,139,250,.08);border-radius:0 16px 16px 0;padding:15px 18px;margin-top:14px;font-size:14.5px;line-height:1.7;color:var(--soft)}
+.sol .sol-title{color:#ddd6fe;font-family:'Poppins',sans-serif;font-weight:600;margin-bottom:6px}
+.sol ol{margin:6px 0 0 20px}
+.sol li{margin:3px 0}
+.stars{color:var(--amber);letter-spacing:3px;font-size:15px}
+.banner{
+  border:1px solid rgba(52,211,153,.5);background:linear-gradient(135deg,rgba(52,211,153,.14),rgba(34,211,238,.1));
+  border-radius:18px;padding:18px 22px;margin-top:16px;font-size:16.5px;font-weight:600;color:#a7f3d0;text-align:center;
+  box-shadow:0 0 24px rgba(52,211,153,.15);
+}
+.banner.mid{border-color:rgba(251,191,36,.5);background:linear-gradient(135deg,rgba(251,191,36,.12),rgba(244,114,182,.08));color:#fde68a;box-shadow:0 0 24px rgba(251,191,36,.12)}
+
+/* ---------- sliders ---------- */
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:8px;border-radius:99px;
+  background:linear-gradient(90deg,#22d3ee,#a78bfa);outline:none;cursor:pointer}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:22px;height:22px;border-radius:50%;
+  background:var(--text);border:3px solid var(--cyan);box-shadow:0 0 12px rgba(34,211,238,.8);cursor:pointer}
+input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;background:var(--text);border:3px solid var(--cyan);box-shadow:0 0 12px rgba(34,211,238,.8);cursor:pointer}
+.slider-label{display:flex;justify-content:space-between;font-size:13.5px;color:var(--muted);margin:10px 0 4px;font-family:'Poppins',sans-serif}
+.slider-label b{color:#a5f3fc}
+#gCanvas{width:100%;height:420px;display:block;border-radius:16px;background:rgba(2,6,23,.5);border:1px solid var(--line)}
+.gcap{color:var(--muted);font-size:13px;text-align:center;margin-top:8px}
+
+/* ---------- machine ---------- */
+.kchip{padding:9px 18px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.05);
+  color:var(--soft);font-family:'Poppins',sans-serif;font-weight:600;font-size:15px;cursor:pointer;transition:.2s}
+.kchip:hover{border-color:rgba(167,139,250,.6)}
+.kchip.on{border-color:var(--purple);background:rgba(167,139,250,.18);color:#ddd6fe;box-shadow:0 0 12px rgba(167,139,250,.4)}
+.modebtn.on{border-color:var(--cyan);background:rgba(34,211,238,.15);color:#a5f3fc;box-shadow:0 0 12px rgba(34,211,238,.35)}
+#mResult{font-family:'Orbitron',monospace;font-size:clamp(26px,3.4vw,40px);letter-spacing:2px;
+  background:linear-gradient(90deg,#34d399,#22d3ee);-webkit-background-clip:text;background-clip:text;color:transparent}
+
+/* ---------- reflection ---------- */
+.rchip{font-size:26px;padding:8px 12px;border-radius:14px;border:1px solid var(--line);background:rgba(255,255,255,.04);cursor:pointer;transition:.2s}
+.rchip:hover{transform:translateY(-3px)}
+.rchip.on{border-color:var(--pink);background:rgba(244,114,182,.15);box-shadow:0 0 14px rgba(244,114,182,.4)}
+
+/* ---------- cover ---------- */
+.cover{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;min-height:calc(100vh - 150px);text-align:center}
+.name-box{max-width:520px;width:100%;display:flex;flex-direction:column;gap:12px;align-items:center;padding:26px}
+.name-box label{font-family:'Poppins',sans-serif;font-weight:600;font-size:16px;color:#a5f3fc}
+.name-box .input{width:100%;text-align:center}
+.cover-meta{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.objectives li{margin:11px 0;line-height:1.6;color:var(--soft);font-size:15.5px;list-style:none;display:flex;gap:12px;align-items:flex-start}
+.objectives .oi{flex-shrink:0;width:34px;height:34px;border-radius:10px;display:flex;align-items:center;justify-content:center;
+  background:rgba(34,211,238,.12);border:1px solid rgba(34,211,238,.3);font-size:16px}
+.takeaway{display:flex;gap:14px;align-items:flex-start}
+.takeaway .ti{font-size:28px;flex-shrink:0}
+.takeaway h3{font-family:'Poppins',sans-serif;font-size:16.5px;margin-bottom:5px;color:#a5f3fc}
+.takeaway p{font-size:14.5px;line-height:1.65;color:var(--soft)}
+#confetti{position:fixed;inset:0;pointer-events:none;z-index:99}
+.story-q{font-size:clamp(17px,2vw,20px);font-weight:600;line-height:1.55}
+.ansrow{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:14px}
+.unitlbl{font-family:'Poppins',sans-serif;font-weight:700;color:#a5f3fc;font-size:18px}
+.hidden{display:none !important}
+/* ---- 50-problem arena extras ---- */
+.typebox{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.typebtn{flex:1;min-width:150px;padding:12px 16px;border-radius:14px;border:1.5px solid rgba(148,163,184,.35);background:rgba(15,23,42,.6);color:#e2e8f0;font:600 15px 'Poppins',sans-serif;cursor:pointer;transition:all .2s;display:flex;align-items:center;justify-content:center;gap:8px}
+.typebtn:hover{transform:translateY(-2px);border-color:#22d3ee}
+.typebtn.tD.on{border-color:#22d3ee;background:rgba(34,211,238,.14);color:#67e8f9;box-shadow:0 0 18px rgba(34,211,238,.35)}
+.typebtn.tI.on{border-color:#f472b6;background:rgba(244,114,182,.14);color:#fbcfe8;box-shadow:0 0 18px rgba(244,114,182,.35)}
+.typebtn:disabled{cursor:default;transform:none}
+.stars{color:#fbbf24;letter-spacing:2px;font-size:16px}
+.hotchip{border-color:rgba(251,191,36,.6) !important;color:#fde68a !important}
+#jumpGrid{max-width:680px}
+#jumpGrid .jump{width:34px;height:34px;font-size:12.5px;border-radius:9px}
+.scorebig{font-size:clamp(64px,11vw,120px);font-weight:800;font-family:'Orbitron','Poppins',sans-serif;color:#fbbf24;text-shadow:0 0 34px rgba(251,191,36,.55);line-height:1}
+.resgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin-top:18px}
+.rescard{background:rgba(15,23,42,.6);border:1px solid rgba(148,163,184,.2);border-radius:14px;padding:16px;text-align:center}
+.rescard b{display:block;font-size:28px;color:#67e8f9;font-family:'Orbitron','Poppins',sans-serif;margin-bottom:4px}
+.rescard span{font-size:13px;color:#94a3b8}
+@media (max-width:960px){
+  .grid2,.grid3{grid-template-columns:1fr}
+  .slide{padding:18px 14px 16px}
+  #gCanvas{height:340px}
+  .cover{min-height:auto;padding:20px 0}
+}
+</style>
+</head>
+<body>
+<div id="app">
+<header class="top">
+  <div class="brand">PROPORTION MASTERY <small>· DIRECT &amp; INVERSE · CAMBRIDGE STAGE 8</small></div>
+  <div class="spacer"></div>
+  <span class="chip purp" id="hdrName" style="display:none">🎓 <span class="student-name">…</span></span>
+  <button class="btn sm ghost" id="langBtn" title="Switch language / Ganti bahasa">🌐 ID</button>
+</header>
+<div id="progressWrap"><div id="progressFill"></div></div>
+
+<main id="stage">
+
+<!-- ============ SLIDE 1 : COVER ============ -->
+<section class="slide active" id="s1">
+  <div class="slide-inner cover">
+    <span class="chip accent">🎓 Cambridge Lower Secondary · Stage 8 · Mathematics</span>
+    <h1 class="neon-title">DIRECT &amp; INVERSE<br>PROPORTION</h1>
+    <div class="formula"><span class="hl-c">y = k × x</span><span style="opacity:.5"> · </span><span class="hl-p">y = k ÷ x</span></div>
+    <p class="lead" style="max-width:680px" data-en="Two rules, two directions. Warm up your memory with a quick recap of both — then prove you are a true <b>Proportion Master</b> in a 50-problem arena!" data-id="Dua aturan, dua arah. Segarkan kembali ingatanmu dengan rekap singkat keduanya — lalu buktikan bahwa kamu benar-benar <b>ahli perbandingan</b> di arena 50 soal!"></p>
+    <div class="name-box card glow-c">
+      <label for="nameInput" data-en="👋 Enter your name to start" data-id="👋 Masukkan namamu untuk memulai"></label>
+      <input id="nameInput" class="input" maxlength="24" autocomplete="off" data-en-ph="e.g. Aisyah" data-id-ph="mis. Aisyah" placeholder="e.g. Aisyah">
+      <button id="startBtn" class="btn primary" data-en="Start ▸" data-id="Mulai ▸"></button>
+      <div id="nameErr" class="err" data-en="Please type your name first!" data-id="Tulis namamu dulu, ya!"></div>
+    </div>
+    <div class="cover-meta">
+      <span class="chip" data-en="🧭 9 interactive slides" data-id="🧭 9 slide interaktif"></span>
+      <span class="chip" data-en="📝 50 problems · 20 easy–medium + 30 HOTS" data-id="📝 50 soal · 20 mudah–sedang + 30 HOTS"></span>
+      <span class="chip" data-en="🎯 classify first, then solve" data-id="🎯 tentukan jenis dulu, baru hitung"></span>
+      <span class="chip" data-en="🌐 English / Indonesia" data-id="🌐 Inggris / Indonesia"></span>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SLIDE 2 : DIRECT RECAP ============ -->
+<section class="slide" id="s2">
+  <div class="slide-inner">
+    <h2 class="slide-title" data-en="🔁 Quick Recap · Direct Proportion" data-id="🔁 Rekap Cepat · Perbandingan Senilai"></h2>
+    <p class="slide-sub" data-en="Both quantities move in the <b>same direction</b>: when x doubles, y doubles too." data-id="Kedua besaran bergerak <b>searah</b>: saat x dua kali lipat, y juga dua kali lipat."></p>
+    <div class="grid2">
+      <div class="card glow-c">
+        <span class="chip accent mb" data-en="🔑 The rule" data-id="🔑 Aturannya"></span>
+        <div class="formula" style="font-size:clamp(26px,3.4vw,40px)">y = k × x</div>
+        <p class="lead mt-s" data-en="The constant is the <b>unit rate</b> <b class='hl-k'>k = y ÷ x</b> — it never changes. Need x back? Use <b class='hl-c'>x = y ÷ k</b>." data-id="Konstantanya adalah <b>laju satuan</b> <b class='hl-k'>k = y ÷ x</b> — tidak pernah berubah. Butuh x? Gunakan <b class='hl-c'>x = y ÷ k</b>."></p>
+        <table class="nice mt">
+          <tr><th data-en="Pens x" data-id="Pulpen x"></th><th>1</th><th>2</th><th>3</th><th>4</th></tr>
+          <tr><td class="rowhead" data-en="Cost y" data-id="Harga y"></td>
+            <td data-en="£0.90" data-id="£0,90"></td><td data-en="£1.80" data-id="£1,80"></td><td data-en="£2.70" data-id="£2,70"></td><td data-en="£3.60" data-id="£3,60"></td></tr>
+          <tr><td class="rowhead" data-en="y ÷ x" data-id="y ÷ x"></td>
+            <td class="hl-k" data-en="0.90" data-id="0,90"></td><td class="hl-k" data-en="0.90" data-id="0,90"></td><td class="hl-k" data-en="0.90" data-id="0,90"></td><td class="hl-k" data-en="0.90" data-id="0,90"></td></tr>
+        </table>
+        <p class="muted mt-s" style="font-size:13.5px" data-en="The test: <b class='hl-k'>y ÷ x is constant</b>. The graph is a <b>straight line through (0, 0)</b>." data-id="Ujiannya: <b class='hl-k'>y ÷ x selalu tetap</b>. Grafiknya <b>garis lurus melalui (0, 0)</b>."></p>
+      </div>
+      <div class="card glow-p">
+        <span class="chip purp mb" data-en="📝 Example problem (contoh soal)" data-id="📝 Contoh soal"></span>
+        <p class="story-q" data-en="3 pens cost <b class='hl-c'>£2.70</b>. How much do <b class='hl-p'>7 pens</b> cost?" data-id="3 pulpen harganya <b class='hl-c'>£2,70</b>. Berapa harga <b class='hl-p'>7 pulpen</b>?"></p>
+        <div class="ansrow">
+          <button id="exDBtn" class="btn ghost sm" data-en="Show solution ▸" data-id="Tampilkan pembahasan ▸"></button>
+        </div>
+        <div id="exDSol" class="sol hidden">
+          <div class="sol-title" data-en="Solution" data-id="Pembahasan"></div>
+          <ol>
+            <li data-en="Cost and number of pens move the <b>same way</b> → direct proportion." data-id="Harga dan banyaknya pulpen bergerak <b>searah</b> → perbandingan senilai."></li>
+            <li data-en="Find k: k = 2.70 ÷ 3 = <b class='hl-k'>£0.90</b> per pen" data-id="Cari k: k = 2,70 ÷ 3 = <b class='hl-k'>£0,90</b> per pulpen"></li>
+            <li data-en="7 pens: y = k × x = 0.90 × 7 = <b class='hl-g'>£6.30</b>" data-id="7 pulpen: y = k × x = 0,90 × 7 = <b class='hl-g'>£6,30</b>"></li>
+            <li data-en="Check: 6.30 ÷ 7 = 0.90 ✓ — same constant, so it really is direct." data-id="Periksa: 6,30 ÷ 7 = 0,90 ✓ — konstanta sama, jadi benar senilai."></li>
+          </ol>
+        </div>
+        <div class="infobox mt" data-en="🔎 Signal words for direct proportion: <b>per hour, per kg, per pen</b>, map scales, recipes, exchange rates." data-id="🔎 Kata kunci perbandingan senilai: <b>per jam, per kg, per pulpen</b>, skala peta, resep, kurs mata uang."></div>
+      </div>
+    </div>
+    <div class="alert mt" data-en="⚠️ Careful: “both quantities grow” alone is NOT proof. The real test is <b>y ÷ x constant</b>. (For example, a square's area vs its side length is NOT direct proportion!) In the arena you must decide the type yourself." data-id="⚠️ Hati-hati: “keduanya bertambah” saja BUKAN bukti. Ujian yang sebenarnya adalah <b>y ÷ x tetap</b>. (Contoh: luas persegi versus panjang sisinya BUKAN perbandingan senilai!) Di arena, kamu harus menentukan jenisnya sendiri."></div>
+  </div>
+</section>
+
+<!-- ============ SLIDE 3 : INVERSE RECAP ============ -->
+<section class="slide" id="s3">
+  <div class="slide-inner">
+    <h2 class="slide-title" data-en="🔄 Quick Recap · Inverse Proportion" data-id="🔄 Rekap Cepat · Perbandingan Berbalik Nilai"></h2>
+    <p class="slide-sub" data-en="The quantities move in <b>opposite directions</b>: when x doubles, y halves." data-id="Kedua besaran bergerak <b>berlawanan arah</b>: saat x dua kali lipat, y menjadi setengahnya."></p>
+    <div class="grid2">
+      <div class="card glow-p">
+        <span class="chip purp mb" data-en="🔑 The rule" data-id="🔑 Aturannya"></span>
+        <div class="formula" style="font-size:clamp(26px,3.4vw,40px)">y = k ÷ x</div>
+        <p class="lead mt-s" data-en="The constant is the <b>fixed total product</b> <b class='hl-k'>k = x × y</b>. Equivalently <b class='hl-p'>x₁ × y₁ = x₂ × y₂</b>. Need x? Use <b class='hl-c'>x = k ÷ y</b>." data-id="Konstantanya adalah <b>hasil kali total yang tetap</b> <b class='hl-k'>k = x × y</b>. Setara dengannya <b class='hl-p'>x₁ × y₁ = x₂ × y₂</b>. Butuh x? Gunakan <b class='hl-c'>x = k ÷ y</b>."></p>
+        <table class="nice mt">
+          <tr><th data-en="Painters x" data-id="Pelukis x"></th><th>2</th><th>3</th><th>4</th><th>6</th></tr>
+          <tr><td class="rowhead" data-en="Days y" data-id="Hari y"></td><td>12</td><td>8</td><td>6</td><td>4</td></tr>
+          <tr><td class="rowhead" data-en="x × y" data-id="x × y"></td><td class="hl-k">24</td><td class="hl-k">24</td><td class="hl-k">24</td><td class="hl-k">24</td></tr>
+        </table>
+        <p class="muted mt-s" style="font-size:13.5px" data-en="The test: <b class='hl-k'>x × y is constant</b>. The graph is a <b>curve (hyperbola)</b> that never touches the axes." data-id="Ujiannya: <b class='hl-k'>x × y selalu tetap</b>. Grafiknya <b>kurva (hiperbola)</b> yang tidak pernah menyentuh sumbu."></p>
+      </div>
+      <div class="card glow-c">
+        <span class="chip accent mb" data-en="📝 Example problem (contoh soal)" data-id="📝 Contoh soal"></span>
+        <p class="story-q" data-en="4 workers build a fence in <b class='hl-c'>9 days</b>. How long would <b class='hl-p'>6 workers</b> (same rate) take?" data-id="4 pekerja membangun pagar dalam <b class='hl-c'>9 hari</b>. Berapa lama untuk <b class='hl-p'>6 pekerja</b> (laju sama)?"></p>
+        <div class="ansrow">
+          <button id="exIBtn" class="btn ghost sm" data-en="Show solution ▸" data-id="Tampilkan pembahasan ▸"></button>
+        </div>
+        <div id="exISol" class="sol hidden">
+          <div class="sol-title" data-en="Solution" data-id="Pembahasan"></div>
+          <ol>
+            <li data-en="More workers ⇒ fewer days: they move in <b>opposite directions</b> → inverse proportion." data-id="Pekerja lebih banyak ⇒ hari lebih sedikit: bergerak <b>berlawanan arah</b> → perbandingan berbalik nilai."></li>
+            <li data-en="Find k: k = 4 × 9 = <b class='hl-k'>36 worker-days</b>" data-id="Cari k: k = 4 × 9 = <b class='hl-k'>36 hari-pekerja</b>"></li>
+            <li data-en="6 workers: y = k ÷ x = 36 ÷ 6 = <b class='hl-g'>6 days</b>" data-id="6 pekerja: y = k ÷ x = 36 ÷ 6 = <b class='hl-g'>6 hari</b>"></li>
+            <li data-en="Check: 6 × 6 = 36 ✓ — same constant, so it really is inverse." data-id="Periksa: 6 × 6 = 36 ✓ — konstanta sama, jadi benar berbalik nilai."></li>
+          </ol>
+        </div>
+        <div class="infobox mt" data-en="🔎 Signal words for inverse proportion: <b>workers &amp; days, speed &amp; time, sharing a fixed amount, taps &amp; filling time</b>." data-id="🔎 Kata kunci perbandingan berbalik nilai: <b>pekerja &amp; hari, kecepatan &amp; waktu, membagi jumlah tetap, keran &amp; waktu pengisian</b>."></div>
+      </div>
+    </div>
+    <div class="alert mt" data-en="⚠️ The two tests are opposites — never mix them! Same direction ⇒ check <b>y ÷ x</b>. Opposite directions ⇒ check <b>x × y</b>. One quick test decides the type." data-id="⚠️ Kedua ujian itu kebalikannya — jangan tertukar! Searah ⇒ periksa <b>y ÷ x</b>. Berlawanan arah ⇒ periksa <b>x × y</b>. Satu ujian cepat sudah menentukan jenisnya."></div>
+  </div>
+</section>
+
+<!-- ============ SLIDE 4 : HOW THE ARENA WORKS ============ -->
+<section class="slide" id="s4">
+  <div class="slide-inner">
+    <h2 class="slide-title" data-en="🎮 How the Arena Works" data-id="🎮 Cara Bermain di Arena"></h2>
+    <p class="slide-sub" data-en="50 problems · first classify, then solve. Read the rules once and you are ready." data-id="50 soal · tentukan jenis dulu, baru selesaikan. Baca aturannya sekali dan kamu siap."></p>
+    <div class="grid2">
+      <div class="card glow-c">
+        <span class="chip accent mb" data-en="🧭 Decide the type — the quick guide" data-id="🧭 Menentukan jenis — panduan cepat"></span>
+        <table class="nice mt-s">
+          <tr><th></th><th data-en="➡️ Direct" data-id="➡️ Senilai"></th><th data-en="🔄 Inverse" data-id="🔄 Berbalik"></th></tr>
+          <tr><td class="rowhead" data-en="Direction" data-id="Arah"></td>
+            <td data-en="same way (both ↑ or both ↓)" data-id="searah (sama-sama ↑ atau ↓)"></td>
+            <td data-en="opposite (one ↑, other ↓)" data-id="berlawanan (satu ↑, lain ↓)"></td></tr>
+          <tr><td class="rowhead" data-en="Test" data-id="Ujian"></td>
+            <td class="hl-k">y ÷ x</td><td class="hl-k">x × y</td></tr>
+          <tr><td class="rowhead" data-en="Equation" data-id="Persamaan"></td>
+            <td>y = k × x</td><td>y = k ÷ x</td></tr>
+          <tr><td class="rowhead" data-en="Graph" data-id="Grafik"></td>
+            <td data-en="straight line" data-id="garis lurus"></td><td data-en="curve (hyperbola)" data-id="kurva (hiperbola)"></td></tr>
+        </table>
+      </div>
+      <div class="card glow-p">
+        <span class="chip purp mb" data-en="🕹️ The 4 steps for every problem" data-id="🕹️ 4 langkah untuk setiap soal"></span>
+        <ul class="objectives mt-s">
+          <li><span class="oi">1️⃣</span><span data-en="<b>Read</b> the problem carefully — what stays fixed?" data-id="<b>Baca</b> soal dengan teliti — apa yang tetap?"></span></li>
+          <li><span class="oi">2️⃣</span><span data-en="<b>Classify</b>: press <b class='hl-c'>Direct</b> or <b class='hl-p'>Inverse</b>. A wrong press costs nothing — try again!" data-id="<b>Tentukan jenis</b>: tekan <b class='hl-c'>Senilai</b> atau <b class='hl-p'>Berbalik</b>. Salah tekan tidak mengurangi nilai — coba lagi!"></span></li>
+          <li><span class="oi">3️⃣</span><span data-en="Type correct? 🎉 The <b>answer box unlocks</b>. Compute, type your answer, press <b>Check Answer</b>." data-id="Jenis benar? 🎉 <b>Kolom jawaban terbuka</b>. Hitung, tulis jawabanmu, tekan <b>Cek Jawaban</b>."></span></li>
+          <li><span class="oi">4️⃣</span><span data-en="Open <b>📖 Pembahasan</b> on any problem to compare your method — every problem has a full solution." data-id="Buka <b>📖 Pembahasan</b> di soal mana pun untuk membandingkan caramu — setiap soal punya pembahasan lengkap."></span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="card mt" style="border-color:rgba(251,191,36,.35)">
+      <span class="chip" style="border-color:rgba(251,191,36,.6);color:#fde68a" data-en="🏆 How your final score is calculated" data-id="🏆 Cara menghitung skor akhir"></span>
+      <div class="formula mt-s" style="font-size:clamp(20px,2.6vw,30px)" data-en="Score = correct ÷ attempted × 100" data-id="Skor = benar ÷ dikerjakan × 100"></div>
+      <p class="muted mt-s" style="font-size:13.5px" data-en="<b>Attempted</b> = every problem where you pressed <b>Check Answer</b> at least once. Answer everything you try — an unchecked guess is not counted!" data-id="<b>Dikerjakan</b> = setiap soal yang sudah kamu tekan <b>Cek Jawaban</b> minimal sekali. Jawab setiap soal yang kamu kerjakan — tebakan yang tidak diperiksa tidak dihitung!"></p>
+      <div class="chip-row mt-s">
+        <span class="chip" data-en="🟢 Q1–20 easy–medium" data-id="🟢 Soal 1–20 mudah–sedang"></span>
+        <span class="chip hotchip" data-en="🔥 Q21–50 HOTS" data-id="🔥 Soal 21–50 HOTS"></span>
+        <span class="chip" data-en="🧮 25 direct · 25 inverse" data-id="🧮 25 senilai · 25 berbalik"></span>
+        <span class="chip" data-en="📖 full solution for all 50" data-id="📖 pembahasan lengkap 50 soal"></span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SLIDE 5 : ARENA (50 PROBLEMS) ============ -->
+<section class="slide" id="s5">
+  <div class="slide-inner">
+    <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap">
+      <h2 class="slide-title" style="margin:0" data-en="🏆 Practice Arena · 50 Problems" data-id="🏆 Arena Latihan · 50 Soal"></h2>
+      <div class="spacer"></div>
+      <span class="chip accent" id="scoreChip">⭐ Correct: 0 / 50</span>
+      <span class="chip purp" id="progChip">✍️ Attempted: 0 / 50</span>
+      <button class="btn sm ghost" id="resetBtn" data-en="↺ Reset" data-id="↺ Ulangi"></button>
+    </div>
+    <p class="slide-sub" style="margin-top:8px" data-en="Step 1: decide the type (Direct / Inverse). Step 2: the answer box unlocks — type your answer and check it. Full pembahasan for every problem!" data-id="Langkah 1: tentukan jenisnya (Senilai / Berbalik). Langkah 2: kolom jawaban terbuka — tulis jawabanmu dan periksa. Pembahasan lengkap untuk setiap soal!"></p>
+    <div id="jumpGrid" style="display:flex;gap:6px;flex-wrap:wrap"></div>
+    <div class="card glow-c mt" id="pCard">
+      <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap">
+        <span class="chip purp" id="pCount">Problem 1 of 50</span>
+        <span class="stars" id="pStars">★☆☆</span>
+        <span class="chip hotchip hidden" id="pHot">🔥 HOTS</span>
+        <span class="chip" id="pTopic" data-en="direct &amp; inverse" data-id="senilai &amp; berbalik"></span>
+      </div>
+      <p class="story-q mt" id="pStory"></p>
+      <p class="lead mt-s" id="pQuestion"></p>
+      <span class="chip purp mt" id="typeQ">Step 1 · Classify this problem</span>
+      <div class="typebox" id="typeBox">
+        <button class="typebtn tD" id="tBtnD" data-val="d"><b>➡️</b><span data-en="Direct" data-id="Senilai">Direct</span></button>
+        <button class="typebtn tI" id="tBtnI" data-val="i"><b>🔄</b><span data-en="Inverse" data-id="Berbalik">Inverse</span></button>
+      </div>
+      <div id="typeFb" class="fb"></div>
+      <div class="ansrow hidden" id="pAnsRow">
+        <span class="chip accent" id="ansQ">Step 2 · Your answer</span>
+        <input id="pAns" class="input" inputmode="decimal" data-en-ph="type your answer…" data-id-ph="tulis jawabanmu…" placeholder="type your answer…">
+        <span class="unitlbl" id="pUnit"></span>
+        <button id="pCheck" class="btn success sm" data-en="Check Answer" data-id="Cek Jawaban"></button>
+        <button id="pSolBtn" class="btn ghost sm" data-en="📖 Pembahasan" data-id="📖 Pembahasan"></button>
+      </div>
+      <div id="pFb" class="fb"></div>
+      <div id="pSol" class="sol hidden">
+        <div class="sol-title" data-en="📖 Solution (pembahasan)" data-id="📖 Pembahasan"></div>
+        <div class="mt-s" id="pKLine"></div>
+        <ol id="pSolBody"></ol>
+      </div>
+    </div>
+    <div class="ansrow" style="justify-content:space-between">
+      <button id="pPrev" class="btn ghost sm" data-en="◂ Previous" data-id="◂ Sebelumnya"></button>
+      <button id="pNext" class="btn primary sm" data-en="Next ▸" data-id="Berikutnya ▸"></button>
+    </div>
+    <div id="finale" class="banner hidden"></div>
+  </div>
+</section>
+
+<!-- ============ SLIDE 6 : RESULT ============ -->
+<section class="slide" id="s6">
+  <div class="slide-inner">
+    <h2 class="slide-title" data-en="📊 Your Result" data-id="📊 Hasil Pekerjaanmu"></h2>
+    <p class="slide-sub" data-en="Your score is computed the moment you arrive here — finish more problems and come back to watch it grow." data-id="Skormu dihitung saat kamu tiba di slide ini — kerjakan lebih banyak soal dan kembali lagi untuk melihatnya naik."></p>
+    <div class="card glow-p center" style="display:flex;flex-direction:column;align-items:center">
+      <span class="chip accent" data-en="🏆 Final score" data-id="🏆 Skor akhir"></span>
+      <div class="scorebig mt" id="resScore">0</div>
+      <p class="muted mt-s" style="font-size:13.5px" data-en="Score = correct ÷ attempted × 100" data-id="Skor = benar ÷ dikerjakan × 100"></p>
+      <div class="resgrid" style="width:100%">
+        <div class="rescard"><b id="resOk">0</b><span data-en="✅ Correct" data-id="✅ Benar"></span></div>
+        <div class="rescard"><b id="resAtt">0</b><span data-en="✍️ Attempted (of 50)" data-id="✍️ Dikerjakan (dari 50)"></span></div>
+        <div class="rescard"><b id="resLeft">50</b><span data-en="🕐 Not yet attempted" data-id="🕐 Belum dikerjakan"></span></div>
+      </div>
+    </div>
+    <div id="resMsg" class="banner mt"></div>
+    <div class="center mt"><button id="resBack" class="btn primary sm" data-en="◂ Back to the arena" data-id="◂ Kembali ke arena"></button></div>
+  </div>
+</section>
+
+<!-- ============ SLIDE 7 : CONCLUSION ============ -->
+<section class="slide" id="s7">
+  <div class="slide-inner">
+    <h2 class="slide-title" data-en="🧠 Conclusion — Two Rules, One Decision" data-id="🧠 Kesimpulan — Dua Aturan, Satu Keputusan"></h2>
+    <p class="slide-sub" data-en="Everything you practised today in four big ideas:" data-id="Semua yang kamu latih hari ini dalam empat gagasan besar:"></p>
+    <div class="grid2">
+      <div class="card glow-c takeaway"><span class="ti">➡️</span><div>
+        <h3 data-en="Direct proportion" data-id="Perbandingan senilai"></h3>
+        <p data-en="Quantities move <b>the same way</b>. Rule: <b class='hl-c'>y = k × x</b>, with unit rate <b class='hl-k'>k = y ÷ x</b> constant. Find k first, then multiply." data-id="Besaran bergerak <b>searah</b>. Aturan: <b class='hl-c'>y = k × x</b>, dengan laju satuan <b class='hl-k'>k = y ÷ x</b> tetap. Cari k dulu, lalu kalikan."></p>
+      </div></div>
+      <div class="card glow-p takeaway"><span class="ti">🔄</span><div>
+        <h3 data-en="Inverse proportion" data-id="Perbandingan berbalik nilai"></h3>
+        <p data-en="Quantities move in <b>opposite directions</b>. Rule: <b class='hl-p'>y = k ÷ x</b>, with fixed product <b class='hl-k'>k = x × y</b>. Find k first, then divide." data-id="Besaran bergerak <b>berlawanan arah</b>. Aturan: <b class='hl-p'>y = k ÷ x</b>, dengan hasil kali tetap <b class='hl-k'>k = x × y</b>. Cari k dulu, lalu bagi."></p>
+      </div></div>
+      <div class="card glow-c takeaway"><span class="ti">🧭</span><div>
+        <h3 data-en="How to decide the type" data-id="Cara menentukan jenis"></h3>
+        <p data-en="Ask: if one quantity grows, what happens to the other? <b>Same way</b> → direct (test <b class='hl-k'>y ÷ x</b>). <b>Opposite</b> → inverse (test <b class='hl-k'>x × y</b>)." data-id="Tanyakan: jika satu besaran bertambah, apa yang terjadi pada yang lain? <b>Searah</b> → senilai (uji <b class='hl-k'>y ÷ x</b>). <b>Berlawanan</b> → berbalik nilai (uji <b class='hl-k'>x × y</b>)."></p>
+      </div></div>
+      <div class="card glow-p takeaway"><span class="ti">🔥</span><div>
+        <h3 data-en="HOTS strategy" data-id="Strategi soal HOTS"></h3>
+        <p data-en="HOTS problems hide the constant: work may start and then the crew changes, prices need comparing, tables need testing. <b>Find the fixed total first</b>, then answer the exact question asked!" data-id="Soal HOTS menyembunyikan konstanta: pekerjaan bisa berlanjut lalu tim berubah, harga perlu dibandingkan, tabel perlu diuji. <b>Cari dulu total tetapnya</b>, lalu jawab pertanyaan yang ditanyakan!"></p>
+      </div></div>
+    </div>
+    <div class="banner" data-en="⭐ Classify first, compute second: same direction → multiply by k · opposite direction → divide by k." data-id="⭐ Tentukan jenis dulu, hitung belakangan: searah → kalikan k · berlawanan → bagi dengan k."></div>
+  </div>
+</section>
+
+<!-- ============ SLIDE 8 : REFLECTION ============ -->
+<section class="slide" id="s8">
+  <div class="slide-inner">
+    <h2 class="slide-title" data-en="🪞 Reflection" data-id="🪞 Refleksi"></h2>
+    <p class="slide-sub" data-en="Take a quiet minute. Your notes stay on this screen — they are just for you." data-id="Luangkan satu menit hening. Catatanmu hanya tampil di layar ini — murni untukmu sendiri."></p>
+    <div class="card glow-p center">
+      <span class="chip purp" data-en="How confident do you feel about classifying and solving direct &amp; inverse problems now?" data-id="Seberapa yakin kamu sekarang dalam menentukan jenis dan menyelesaikan soal senilai &amp; berbalik nilai?"></span>
+      <div class="chip-row mt" style="justify-content:center" id="rRow">
+        <button class="rchip" title="1">😟</button>
+        <button class="rchip" title="2">😕</button>
+        <button class="rchip" title="3">😐</button>
+        <button class="rchip" title="4">🙂</button>
+        <button class="rchip" title="5">🤩</button>
+      </div>
+      <div id="rMsg" class="fb center mt-s"></div>
+    </div>
+    <div class="grid3 mt">
+      <div class="card">
+        <span class="chip accent" data-en="⭐ Star 1" data-id="⭐ Bintang 1"></span>
+        <p class="muted mt-s" style="font-size:13.5px" data-en="One problem I classified correctly without help — and how I knew…" data-id="Satu soal yang berhasil kutentukan jenisnya tanpa bantuan — dan cara kutahu…"></p>
+        <textarea class="input mt-s" rows="3"></textarea>
+      </div>
+      <div class="card">
+        <span class="chip purp" data-en="🌫️ Wish" data-id="🌫️ Harapan"></span>
+        <p class="muted mt-s" style="font-size:13.5px" data-en="One HOTS problem I still find tricky…" data-id="Satu soal HOTS yang masih membingungkan…"></p>
+        <textarea class="input mt-s" rows="3"></textarea>
+      </div>
+      <div class="card">
+        <span class="chip accent" data-en="🌍 Around me" data-id="🌍 Di sekitarku"></span>
+        <p class="muted mt-s" style="font-size:13.5px" data-en="One direct and one inverse example I noticed in real life this week…" data-id="Satu contoh senilai dan satu contoh berbalik nilai yang kutemukan dalam kehidupan nyata minggu ini…"></p>
+        <textarea class="input mt-s" rows="3"></textarea>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SLIDE 9 : THANK YOU ============ -->
+<section class="slide" id="s9">
+  <div class="slide-inner cover">
+    <span class="chip accent">🎉 Arena complete</span>
+    <h1 class="neon-title" style="font-size:clamp(30px,5vw,54px)" data-en="THANK YOU<br>FOR TODAY!" data-id="TERIMA KASIH<br>UNTUK HARI INI!"></h1>
+    <p class="lead center" style="max-width:640px" data-en="Great work, <b class='student-name'>…</b>! You classified, computed and conquered — from easy problems all the way to HOTS." data-id="Kerja bagus, <b class='student-name'>…</b>! Kamu menentukan jenis, menghitung, dan menaklukkannya — dari soal mudah hingga HOTS."></p>
+    <div class="chip-row" style="justify-content:center">
+      <span class="chip accent" id="thanksScore">⭐ Score: 0 / 100</span>
+      <span class="chip" id="thanksBadge" data-en="🏅 Proportion Master" data-id="🏅 Ahli Perbandingan"></span>
+    </div>
+    <div class="cover-meta">
+      <span class="chip" data-en="➡️ y = k × x" data-id="➡️ y = k × x"></span>
+      <span class="chip" data-en="🔄 y = k ÷ x" data-id="🔄 y = k ÷ x"></span>
+      <span class="chip" data-en="🧭 classify first" data-id="🧭 tentukan jenis dulu"></span>
+      <span class="chip" data-en="🏆 50 problems done" data-id="🏆 50 soal selesai"></span>
+    </div>
+    <button id="restartBtn" class="btn primary" data-en="↺ Restart the arena" data-id="↺ Ulangi dari awal"></button>
+    <p class="muted" style="font-size:12.5px" data-en="Cambridge Lower Secondary Mathematics · Stage 8 · Ratio &amp; Proportion — Direct &amp; Inverse" data-id="Cambridge Lower Secondary Mathematics · Stage 8 · Ratio &amp; Proportion — Senilai &amp; Berbalik Nilai"></p>
+  </div>
+</section>
+
+</main>
+
+<footer class="nav">
+  <button id="prevBtn" class="btn sm ghost" data-en="◂ Prev" data-id="◂ Mundur"></button>
+  <div id="dots"></div>
+  <span id="counter">1 / 9</span>
+  <button id="nextBtn" class="btn sm primary" data-en="Next ▸" data-id="Lanjut ▸"></button>
+  <div class="spacer"></div>
+  <div class="kbd-hint"><span class="kbd">←</span><span class="kbd">→</span><span data-en="keyboard navigation" data-id="navigasi papan tuts"></span></div>
+</footer>
+</div>
+
+<canvas id="confetti"></canvas>
+<script>
+"use strict";
+/* ================= STATE ================= */
+const S = {
+  lang: "en",
+  name: "",
+  idx: 0,
+  cur: 0,
+  results: Array(50).fill(null),   // null | "ok" | "no"
+  typeOk: Array(50).fill(false),   // type classified correctly
+  ansTries: Array(50).fill(0),
+  typeTries: Array(50).fill(0),
+  seen: Array(50).fill(false),
+  answers: Array(50).fill(""),
+  rating: 0,
+  finaleShown: false
+};
+const N_SLIDES = 9;
+
+/* ================= UI STRINGS (dynamic) ================= */
+const U = {
+  scoreChip:   {en:"⭐ Correct: {c} / 50", id:"⭐ Benar: {c} / 50"},
+  progChip:    {en:"✍️ Attempted: {a} / 50", id:"✍️ Dikerjakan: {a} / 50"},
+  problem:     {en:"Problem", id:"Soal"},
+  of:          {en:"of", id:"dari"},
+  correct:     {en:"✅ Correct! Great work.", id:"✅ Benar! Kerja bagus."},
+  tryAgain:    {en:"❌ Not yet — check your method and try again.", id:"❌ Belum tepat — periksa caramu dan coba lagi."},
+  tryAgain2:   {en:"🤔 Still not right. Open the 📖 Pembahasan and compare step by step.", id:"🤔 Masih belum tepat. Buka 📖 Pembahasan dan bandingkan langkah demi langkah."},
+  empty:       {en:"Type your answer first!", id:"Tulis jawabanmu dulu!"},
+  alreadyOk:   {en:"😎 You already solved this one!", id:"😎 Soal ini sudah kamu jawab benar!"},
+  typeQ:       {en:"Step 1 · Classify this problem", id:"Langkah 1 · Tentukan jenis soal"},
+  ansQ:        {en:"Step 2 · Your answer", id:"Langkah 2 · Jawabanmu"},
+  typeOkD:     {en:"✅ Correct — it is DIRECT proportion: the quantities move the same way and y ÷ x is constant. Answer box unlocked — find the value!", id:"✅ Benar — ini perbandingan SENILAI: kedua besaran searah dan y ÷ x tetap. Kolom jawaban terbuka — cari nilainya!"},
+  typeOkI:     {en:"✅ Correct — it is INVERSE proportion: the quantities move in opposite directions and x × y is constant. Answer box unlocked — find the value!", id:"✅ Benar — ini perbandingan BERBALIK NILAI: kedua besaran berlawanan arah dan x × y tetap. Kolom jawaban terbuka — cari nilainya!"},
+  typeNo:      {en:"❌ Not this one. Clue: do the two quantities move in the same direction (direct) or in opposite directions (inverse)? Look at what stays fixed — then try again!", id:"❌ Bukan yang ini. Petunjuk: apakah kedua besaran bergerak searah (senilai) atau berlawanan arah (berbalik nilai)? Perhatikan apa yang tetap — lalu coba lagi!"},
+  kLine:       {en:"🔑 Key to the solution", id:"🔑 Kunci penyelesaian"},
+  resT1:       {en:"🏆 Outstanding, {n}! Score {s}. You are a true Proportion Master — direct and inverse hold no secrets for you!", id:"🏆 Luar biasa, {n}! Skor {s}. Kamu benar-benar ahli perbandingan — senilai maupun berbalik nilai tidak ada rahasianya lagi bagimu!"},
+  resT2:       {en:"💪 Strong work, {n}! Score {s}. Re-read the pembahasan of the problems you missed and the mastery is complete.", id:"💪 Kerja bagus, {n}! Skor {s}. Baca lagi pembahasan soal yang keliru dan penguasaanmu akan lengkap."},
+  resT3:       {en:"🌱 Good progress, {n}! Score {s}. Revisit the recap slides, then attack the HOTS problems again.", id:"🌱 Kemajuan yang baik, {n}! Skor {s}. Pelajari lagi slide rekap, lalu serang lagi soal-soal HOTS-nya."},
+  resT4:       {en:"🚀 Every attempt makes you stronger, {n}! Score {s} so far. Keep going — the pembahasan is always there to help.", id:"🚀 Setiap percobaan membuatmu lebih kuat, {n}! Skor {s} sejauh ini. Teruslah maju — pembahasan selalu siap membantumu."},
+  resZero:     {en:"✍️ Nothing attempted yet, {n}. Jump back to the arena — Q1 is waiting!", id:"✍️ Belum ada soal yang dikerjakan, {n}. Kembali ke arena — Soal 1 sudah menantimu!"},
+  finale50:    {en:"🎉 PERFECT! All 50 problems correct — a flawless run. You are a true Proportion Master! 🏆", id:"🎉 SEMPURNA! Ke-50 soal benar semua — tanpa cela. Kamu benar-benar ahli perbandingan! 🏆"},
+  yourScorePct:{en:"⭐ Score: {s} / 100", id:"⭐ Skor: {s} / 100"},
+  r1: {en:"It is okay to feel unsure! Go back to the recap slides (2 and 3), then try Q1 again.", id:"Wajar merasa belum yakin! Kembali ke slide rekap (slide 2 dan 3), lalu coba lagi Soal 1."},
+  r2: {en:"You are getting there! Focus on one question: do the quantities move the same way or opposite?", id:"Kamu hampir sampai! Fokus pada satu pertanyaan: apakah kedua besaran searah atau berlawanan?"},
+  r3: {en:"Solid start! Try a few more problems and open the pembahasan whenever you are stuck.", id:"Awal yang baik! Kerjakan beberapa soal lagi dan buka pembahasan kapan pun kamu macet."},
+  r4: {en:"Great! You are almost a Proportion Master.", id:"Bagus! Kamu hampir menjadi ahli perbandingan."},
+  r5: {en:"Fantastic! You are a true Proportion Master! 🏆", id:"Luar biasa! Kamu benar-benar ahli perbandingan! 🏆"}
+};
+
+/* ================= HELPERS ================= */
+const $ = id => document.getElementById(id);
+function fmt(n){ return String(parseFloat(n.toFixed(2))); }
+function parseNum(v){
+  if(typeof v !== "string") return NaN;
+  let t = v.trim().replace(/\s+/g, "");
+  if(t === "") return NaN;
+  const hasDot = t.indexOf(".") >= 0, hasCom = t.indexOf(",") >= 0;
+  if(hasDot && hasCom){
+    // e.g. 1,575,000.50 (EN) or 1.575.000,50 (ID)
+    if(/^\d{1,3}(,\d{3})+\.\d+$/.test(t)) t = t.replace(/,/g, "");
+    else { t = t.replace(/\./g, "").replace(",", "."); }
+  } else if(hasCom){
+    if(/^\d{1,3}(,\d{3})+$/.test(t)) t = t.replace(/,/g, "");
+    else t = t.replace(",", ".");
+  } else if(hasDot){
+    if(/^\d{1,3}(\.\d{3})+$/.test(t)) t = t.replace(/\./g, "");   // 174.000 -> 174000
+  }
+  return Number(t);
+}
+function locNum(v){ return S.lang === "id" ? String(v).replace(".", ",") : String(v); }
+function tpl(str, obj){ return str.replace(/\{(\w+)\}/g, (m,k)=> obj[k] !== undefined ? obj[k] : m); }
+function setPh(el){ const v = el.getAttribute("data-" + S.lang + "-ph"); if(v) el.setAttribute("placeholder", v); }
+function okCount(){ return S.results.filter(r => r === "ok").length; }
+function attCount(){ return S.results.filter(r => r !== null).length; }
+function pctScore(){ const a = attCount(); return a === 0 ? null : Math.round(okCount() / a * 100); }
+
+/* ================= 50 PROBLEMS (25 direct · 25 inverse) ================= */
+/* t: "d" direct | "i" inverse · ans verified by scripts/verify_50.py */
+const PROBLEMS = [
+ {t:"d", ans:24, tol:0.01, stars:1, unit:{en:"£", id:"£"},
+  en:{s:"5 notebooks cost £15.", q:"How much do 8 notebooks cost?", k:"k = £3 per notebook",
+      st:["Same direction (more notebooks ⇒ more £) → direct.","k = 15 ÷ 5 = £3 per notebook","8 notebooks: 3 × 8 = £24","Check: 24 ÷ 8 = 3 ✓ constant"]},
+  id:{s:"5 buku tulis harganya £15.", q:"Berapa harga 8 buku tulis?", k:"k = £3 per buku",
+      st:["Searah (buku lebih banyak ⇒ £ lebih besar) → senilai.","k = 15 ÷ 5 = £3 per buku","8 buku: 3 × 8 = £24","Periksa: 24 ÷ 8 = 3 ✓ tetap"]}},
+ {t:"i", ans:5, tol:0.01, stars:1, unit:{en:"days", id:"hari"},
+  en:{s:"6 workers dig a school garden in 10 days.", q:"How long would 12 workers (same rate) take?", k:"k = 60 worker-days",
+      st:["More workers ⇒ fewer days → inverse.","k = 6 × 10 = 60 worker-days","Days = 60 ÷ 12 = 5","Check: 12 × 5 = 60 ✓ (twice the workers → half the time)"]},
+  id:{s:"6 pekerja menggali taman sekolah dalam 10 hari.", q:"Berapa lama untuk 12 pekerja (laju sama)?", k:"k = 60 hari-pekerja",
+      st:["Pekerja lebih banyak ⇒ hari lebih sedikit → berbalik nilai.","k = 6 × 10 = 60 hari-pekerja","Hari = 60 ÷ 12 = 5","Periksa: 12 × 5 = 60 ✓ (pekerja dua kali → waktu setengah)"]}},
+ {t:"d", ans:7, tol:0.01, stars:1, unit:{en:"£", id:"£"},
+  en:{s:"4 pencils cost £2.80.", q:"How much do 10 pencils cost?", k:"k = £0.70 per pencil",
+      st:["Direct: cost grows with the number of pencils.","k = 2.80 ÷ 4 = £0.70 per pencil","10 pencils: 0.70 × 10 = £7.00","Check: 7 ÷ 10 = 0.70 ✓"]},
+  id:{s:"4 pensil harganya £2,80.", q:"Berapa harga 10 pensil?", k:"k = £0,70 per pensil",
+      st:["Senilai: harga naik seiring banyaknya pensil.","k = 2,80 ÷ 4 = £0,70 per pensil","10 pensil: 0,70 × 10 = £7,00","Periksa: 7 ÷ 10 = 0,70 ✓"]}},
+ {t:"i", ans:8, tol:0.01, stars:1, unit:{en:"£", id:"£"},
+  en:{s:"A prize of £96 is shared equally among 8 friends.", q:"How much would each friend get if 12 friends shared the same prize?", k:"k = £96 (the fixed prize)",
+      st:["More friends ⇒ smaller share → inverse.","k = 8 × 12 = £96 (or 12 × 8) — the total is fixed","Share = 96 ÷ 12 = £8","Check: 12 × 8 = 96 ✓"]},
+  id:{s:"Hadiah £96 dibagi rata kepada 8 teman.", q:"Berapa bagian tiap teman jika hadiah yang sama dibagi kepada 12 teman?", k:"k = £96 (hadiah tetap)",
+      st:["Teman lebih banyak ⇒ bagian lebih kecil → berbalik nilai.","k = 8 × 12 = £96 — total hadiah tetap","Bagian = 96 ÷ 12 = £8","Periksa: 12 × 8 = 96 ✓"]}},
+ {t:"d", ans:300, tol:0.01, stars:1, unit:{en:"km", id:"km"},
+  en:{s:"A car travels 180 km in 3 hours at a constant speed.", q:"How far does it travel in 5 hours?", k:"k = 60 km per hour",
+      st:["Distance grows with time at a fixed speed → direct.","k = 180 ÷ 3 = 60 km per hour","5 hours: 60 × 5 = 300 km","Check: 300 ÷ 5 = 60 ✓"]},
+  id:{s:"Sebuah mobil menempuh 180 km dalam 3 jam dengan kecepatan tetap.", q:"Berapa jarak yang ditempuh dalam 5 jam?", k:"k = 60 km per jam",
+      st:["Jarak bertambah seiring waktu pada kecepatan tetap → senilai.","k = 180 ÷ 3 = 60 km per jam","5 jam: 60 × 5 = 300 km","Periksa: 300 ÷ 5 = 60 ✓"]}},
+ {t:"i", ans:4, tol:0.01, stars:1, unit:{en:"hours", id:"jam"},
+  en:{s:"At 40 km/h a journey takes 6 hours.", q:"How long would the same journey take at 60 km/h?", k:"k = 240 km (the distance)",
+      st:["Faster speed ⇒ shorter time → inverse.","k = 40 × 6 = 240 km","Time = 240 ÷ 60 = 4 hours","Check: 60 × 4 = 240 ✓"]},
+  id:{s:"Dengan kecepatan 40 km/jam sebuah perjalanan memakan waktu 6 jam.", q:"Berapa lama perjalanan yang sama dengan kecepatan 60 km/jam?", k:"k = 240 km (jaraknya)",
+      st:["Kecepatan lebih tinggi ⇒ waktu lebih singkat → berbalik nilai.","k = 40 × 6 = 240 km","Waktu = 240 ÷ 60 = 4 jam","Periksa: 60 × 4 = 240 ✓"]}},
+ {t:"d", ans:30, tol:0.01, stars:1, unit:{en:"pancakes", id:"pancake"},
+  en:{s:"A recipe uses 3 cups of flour to make 18 pancakes.", q:"How many pancakes do 5 cups of flour make?", k:"k = 6 pancakes per cup",
+      st:["More flour ⇒ more pancakes → direct.","k = 18 ÷ 3 = 6 pancakes per cup","5 cups: 6 × 5 = 30 pancakes","Check: 30 ÷ 5 = 6 ✓"]},
+  id:{s:"Sebuah resep memakai 3 takar tepung untuk 18 pancake.", q:"Berapa pancake yang dibuat dari 5 takar tepung?", k:"k = 6 pancake per takar",
+      st:["Tepung lebih banyak ⇒ pancake lebih banyak → senilai.","k = 18 ÷ 3 = 6 pancake per takar","5 takar: 6 × 5 = 30 pancake","Periksa: 30 ÷ 5 = 6 ✓"]}},
+ {t:"i", ans:20, tol:0.01, stars:1, unit:{en:"minutes", id:"menit"},
+  en:{s:"4 taps fill a water tank in 30 minutes.", q:"How long would the same tank take to fill with 6 taps?", k:"k = 120 tap-minutes",
+      st:["More taps ⇒ faster filling → inverse.","k = 4 × 30 = 120 tap-minutes","Time = 120 ÷ 6 = 20 minutes","Check: 6 × 20 = 120 ✓"]},
+  id:{s:"4 keran mengisi tangki air dalam 30 menit.", q:"Berapa lama tangki yang sama terisi dengan 6 keran?", k:"k = 120 keran-menit",
+      st:["Keran lebih banyak ⇒ pengisian lebih cepat → berbalik nilai.","k = 4 × 30 = 120 keran-menit","Waktu = 120 ÷ 6 = 20 menit","Periksa: 6 × 20 = 120 ✓"]}},
+ {t:"d", ans:63, tol:0.01, stars:1, unit:{en:"£", id:"£"},
+  en:{s:"Ali earns £9 for every hour he works.", q:"How much does he earn in 7 hours?", k:"k = £9 per hour",
+      st:["Earnings grow with hours worked → direct.","k = £9 per hour (the unit rate)","7 hours: 9 × 7 = £63","Check: 63 ÷ 7 = 9 ✓"]},
+  id:{s:"Ali mendapatkan £9 untuk setiap jam kerjanya.", q:"Berapa pendapatannya dalam 7 jam?", k:"k = £9 per jam",
+      st:["Pendapatan bertambah seiring jam kerja → senilai.","k = £9 per jam (laju satuan)","7 jam: 9 × 7 = £63","Periksa: 63 ÷ 7 = 9 ✓"]}},
+ {t:"i", ans:20, tol:0.01, stars:1, unit:{en:"days", id:"hari"},
+  en:{s:"A grain store feeds 15 horses for 12 days.", q:"How many days would the same feed last for 9 horses?", k:"k = 180 horse-days",
+      st:["Fewer horses ⇒ feed lasts longer → inverse.","k = 15 × 12 = 180 horse-days","Days = 180 ÷ 9 = 20","Check: 9 × 20 = 180 ✓"]},
+  id:{s:"Sebuah gudang pakan cukup untuk 15 kuda selama 12 hari.", q:"Berapa hari pakan yang sama habis untuk 9 kuda?", k:"k = 180 hari-kuda",
+      st:["Kuda lebih sedikit ⇒ pakan lebih awet → berbalik nilai.","k = 15 × 12 = 180 hari-kuda","Hari = 180 ÷ 9 = 20","Periksa: 9 × 20 = 180 ✓"]}},
+ {t:"d", ans:22.5, tol:0.01, stars:2, unit:{en:"km", id:"km"},
+  en:{s:"On a map, 4 cm represents a real distance of 10 km.", q:"What real distance does 9 cm on the map represent?", k:"k = 2.5 km per cm",
+      st:["Map distance and real distance grow together → direct.","k = 10 ÷ 4 = 2.5 km per cm","9 cm: 2.5 × 9 = 22.5 km","Check: 22.5 ÷ 9 = 2.5 ✓"]},
+  id:{s:"Pada sebuah peta, 4 cm mewakili jarak sebenarnya 10 km.", q:"Berapa jarak sebenarnya yang diwakili 9 cm pada peta?", k:"k = 2,5 km per cm",
+      st:["Jarak peta dan jarak sebenarnya tumbuh bersama → senilai.","k = 10 ÷ 4 = 2,5 km per cm","9 cm: 2,5 × 9 = 22,5 km","Periksa: 22,5 ÷ 9 = 2,5 ✓"]}},
+ {t:"i", ans:4, tol:0.01, stars:1, unit:{en:"days", id:"hari"},
+  en:{s:"10 machines complete an order in 6 days.", q:"How long would the same order take with 15 machines?", k:"k = 60 machine-days",
+      st:["More machines ⇒ fewer days → inverse.","k = 10 × 6 = 60 machine-days","Days = 60 ÷ 15 = 4","Check: 15 × 4 = 60 ✓"]},
+  id:{s:"10 mesin menyelesaikan pesanan dalam 6 hari.", q:"Berapa lama pesanan yang sama dengan 15 mesin?", k:"k = 60 hari-mesin",
+      st:["Mesin lebih banyak ⇒ hari lebih sedikit → berbalik nilai.","k = 10 × 6 = 60 hari-mesin","Hari = 60 ÷ 15 = 4","Periksa: 15 × 4 = 60 ✓"]}},
+ {t:"d", ans:3, tol:0.01, stars:2, unit:{en:"£", id:"£"},
+  en:{s:"Photocopying 12 pages costs £1.44.", q:"How much does it cost to photocopy 25 pages?", k:"k = £0.12 per page",
+      st:["Cost grows with pages → direct.","k = 1.44 ÷ 12 = £0.12 per page","25 pages: 0.12 × 25 = £3.00","Check: 3 ÷ 25 = 0.12 ✓"]},
+  id:{s:"Mengfotokopi 12 halaman harganya £1,44.", q:"Berapa biaya memfotokopi 25 halaman?", k:"k = £0,12 per halaman",
+      st:["Biaya naik seiring banyaknya halaman → senilai.","k = 1,44 ÷ 12 = £0,12 per halaman","25 halaman: 0,12 × 25 = £3,00","Periksa: 3 ÷ 25 = 0,12 ✓"]}},
+ {t:"i", ans:3, tol:0.01, stars:1, unit:{en:"sweets", id:"permen"},
+  en:{s:"24 sweets are shared equally among 6 children.", q:"How many sweets does each child get when 8 children share them?", k:"k = 24 sweets (the fixed total)",
+      st:["More children ⇒ fewer sweets each → inverse.","k = 6 × 4 = 24 sweets","Each = 24 ÷ 8 = 3 sweets","Check: 8 × 3 = 24 ✓"]},
+  id:{s:"24 permen dibagi rata kepada 6 anak.", q:"Berapa permen tiap anak jika dibagi kepada 8 anak?", k:"k = 24 permen (total tetap)",
+      st:["Anak lebih banyak ⇒ permen tiap anak lebih sedikit → berbalik nilai.","k = 6 × 4 = 24 permen","Tiap anak = 24 ÷ 8 = 3 permen","Periksa: 8 × 3 = 24 ✓"]}},
+ {t:"d", ans:105, tol:0.01, stars:2, unit:{en:"litres", id:"liter"},
+  en:{s:"A tap pours 45 litres of water in 3 minutes.", q:"How much water does it pour in 7 minutes?", k:"k = 15 litres per minute",
+      st:["Water grows with time at a fixed flow → direct.","k = 45 ÷ 3 = 15 litres per minute","7 minutes: 15 × 7 = 105 litres","Check: 105 ÷ 7 = 15 ✓"]},
+  id:{s:"Sebuah keran mengalirkan 45 liter air dalam 3 menit.", q:"Berapa banyak air yang mengalir dalam 7 menit?", k:"k = 15 liter per menit",
+      st:["Air bertambah seiring waktu pada aliran tetap → senilai.","k = 45 ÷ 3 = 15 liter per menit","7 menit: 15 × 7 = 105 liter","Periksa: 105 ÷ 7 = 15 ✓"]}},
+ {t:"i", ans:10, tol:0.01, stars:1, unit:{en:"days", id:"hari"},
+  en:{s:"5 workers plaster a wall in 12 days.", q:"How long would the same wall take 6 workers?", k:"k = 60 worker-days",
+      st:["More workers ⇒ fewer days → inverse.","k = 5 × 12 = 60 worker-days","Days = 60 ÷ 6 = 10","Check: 6 × 10 = 60 ✓"]},
+  id:{s:"5 pekerja merapalken dinding dalam 12 hari.", q:"Berapa lama dinding yang sama untuk 6 pekerja?", k:"k = 60 hari-pekerja",
+      st:["Pekerja lebih banyak ⇒ hari lebih sedikit → berbalik nilai.","k = 5 × 12 = 60 hari-pekerja","Hari = 60 ÷ 6 = 10","Periksa: 6 × 10 = 60 ✓"]}},
+ {t:"d", ans:174000, tol:1, stars:2, unit:{en:"IDR", id:"IDR"},
+  en:{s:"US$5 exchanges for IDR 72,500.", q:"How many IDR do you get for US$12?", k:"k = IDR 14,500 per $",
+      st:["Dollars and IDR grow together → direct.","k = 72,500 ÷ 5 = IDR 14,500 per $","$12: 14,500 × 12 = IDR 174,000","Check: 174,000 ÷ 12 = 14,500 ✓"]},
+  id:{s:"US$5 dikonversi menjadi IDR 72.500.", q:"Berapa IDR yang didapat untuk US$12?", k:"k = IDR 14.500 per $",
+      st:["Dolar dan IDR tumbuh bersama → senilai.","k = 72.500 ÷ 5 = IDR 14.500 per $","$12: 14.500 × 12 = IDR 174.000","Periksa: 174.000 ÷ 12 = 14.500 ✓"]}},
+ {t:"i", ans:6, tol:0.01, stars:1, unit:{en:"days", id:"hari"},
+  en:{s:"Rani reads 30 pages a day and finishes a book in 8 days.", q:"How many days would the same book take at 40 pages a day?", k:"k = 240 pages (the book)",
+      st:["More pages a day ⇒ fewer days → inverse.","k = 30 × 8 = 240 pages","Days = 240 ÷ 40 = 6","Check: 40 × 6 = 240 ✓"]},
+  id:{s:"Rani membaca 30 halaman per hari dan menyelesaikan buku dalam 8 hari.", q:"Berapa hari buku yang sama selesai dengan 40 halaman per hari?", k:"k = 240 halaman (bukunya)",
+      st:["Halaman per hari lebih banyak ⇒ hari lebih sedikit → berbalik nilai.","k = 30 × 8 = 240 halaman","Hari = 240 ÷ 40 = 6","Periksa: 40 × 6 = 240 ✓"]}},
+ {t:"d", ans:8.4, tol:0.01, stars:2, unit:{en:"£", id:"£"},
+  en:{s:"1 kg of apples costs £2.40.", q:"How much do 3.5 kg of apples cost?", k:"k = £2.40 per kg",
+      st:["Cost grows with weight → direct.","k = £2.40 per kg","3.5 kg: 2.40 × 3.5 = £8.40","Check: 8.40 ÷ 3.5 = 2.40 ✓"]},
+  id:{s:"1 kg apel harganya £2,40.", q:"Berapa harga 3,5 kg apel?", k:"k = £2,40 per kg",
+      st:["Harga naik seiring berat → senilai.","k = £2,40 per kg","3,5 kg: 2,40 × 3,5 = £8,40","Periksa: 8,40 ÷ 3,5 = 2,40 ✓"]}},
+ {t:"i", ans:3, tol:0.01, stars:2, unit:{en:"hours", id:"jam"},
+  en:{s:"3 printers print a stack of exam papers in 4 hours.", q:"How long would the same stack take with 4 printers?", k:"k = 12 printer-hours",
+      st:["More printers ⇒ less time → inverse.","k = 3 × 4 = 12 printer-hours","Time = 12 ÷ 4 = 3 hours","Check: 4 × 3 = 12 ✓"]},
+  id:{s:"3 printer mencetak setumpuk soal ujian dalam 4 jam.", q:"Berapa lama tumpukan yang sama dengan 4 printer?", k:"k = 12 jam-printer",
+      st:["Printer lebih banyak ⇒ waktu lebih singkat → berbalik nilai.","k = 3 × 4 = 12 jam-printer","Waktu = 12 ÷ 4 = 3 jam","Periksa: 4 × 3 = 12 ✓"]}},
+ {t:"i", ans:9, tol:0.01, stars:3, unit:{en:"days", id:"hari"},
+  en:{s:"A bridge job needs 12 workers for 20 days. They work for 5 days, and then 8 more workers join the crew.", q:"How many MORE days are needed to finish the bridge?", k:"k = 240 worker-days",
+      st:["Opposite directions (more workers ⇒ fewer days) → inverse.","Total work: k = 12 × 20 = 240 worker-days","Done in 5 days: 12 × 5 = 60 → remaining: 240 − 60 = 180","New crew = 12 + 8 = 20 workers → 180 ÷ 20 = 9 more days","Check: 60 + 20 × 9 = 240 ✓"]},
+  id:{s:"Pekerjaan jembatan membutuhkan 12 pekerja selama 20 hari. Mereka bekerja 5 hari, lalu 8 pekerja lain bergabung.", q:"Berapa HARI TAMBAHAN yang dibutuhkan untuk menyelesaikan jembatan?", k:"k = 240 hari-pekerja",
+      st:["Berlawanan arah (pekerja lebih banyak ⇒ hari lebih sedikit) → berbalik nilai.","Total pekerjaan: k = 12 × 20 = 240 hari-pekerja","Selesai dalam 5 hari: 12 × 5 = 60 → sisa: 240 − 60 = 180","Crew baru = 12 + 8 = 20 pekerja → 180 ÷ 20 = 9 hari tambahan","Periksa: 60 + 20 × 9 = 240 ✓"]}},
+ {t:"d", ans:43.52, tol:0.01, stars:3, unit:{en:"£", id:"£"},
+  en:{s:"A car uses 12 litres of petrol to travel 150 km. Petrol costs £1.36 per litre.", q:"How much does the fuel for a 400 km trip cost?", k:"k = 0.08 L per km",
+      st:["Fuel grows with distance → direct (two steps).","k = 12 ÷ 150 = 0.08 litres per km","400 km: 0.08 × 400 = 32 litres","Cost: 32 × 1.36 = £43.52"]},
+  id:{s:"Mobil menggunakan 12 liter bensin untuk menempuh 150 km. Harga bensin £1,36 per liter.", q:"Berapa biaya bensin untuk perjalanan 400 km?", k:"k = 0,08 L per km",
+      st:["Bahan bakar bertambah seiring jarak → senilai (dua langkah).","k = 12 ÷ 150 = 0,08 liter per km","400 km: 0,08 × 400 = 32 liter","Biaya: 32 × 1,36 = £43,52"]}},
+ {t:"i", ans:30, tol:0.01, stars:3, unit:{en:"rpm", id:"rpm"},
+  en:{s:"A gear with 24 teeth spins at 45 revolutions per minute. It meshes with a second gear.", q:"How fast does a 36-tooth gear spin? (in rpm)", k:"k = 1080 (teeth × rpm)",
+      st:["More teeth ⇒ slower spin: opposite directions → inverse.","k = 24 × 45 = 1080","Speed = 1080 ÷ 36 = 30 rpm","Check: 36 × 30 = 1080 ✓"]},
+  id:{s:"Roda gigi bersusun 24 gigi berputar 45 putaran per menit dan terhubung dengan roda gigi kedua.", q:"Berapa kecepatan putar roda gigi bersusun 36 gigi? (dalam rpm)", k:"k = 1080 (gigi × rpm)",
+      st:["Gigi lebih banyak ⇒ putaran lebih lambat: berlawanan arah → berbalik nilai.","k = 24 × 45 = 1080","Kecepatan = 1080 ÷ 36 = 30 rpm","Periksa: 36 × 30 = 1080 ✓"]}},
+ {t:"d", ans:10, tol:0.01, stars:3, unit:{en:"m", id:"m"},
+  en:{s:"At one moment, a 1.8 m stick casts a 2.7 m shadow. A tree casts a 15 m shadow at the same moment.", q:"How tall is the tree?", k:"k = 2/3 (height ÷ shadow)",
+      st:["Height and shadow grow together → direct.","k = 1.8 ÷ 2.7 = 2/3","Tree: 15 × 2/3 = 10 m","Check: 10 ÷ 15 = 2/3 ✓ same as 1.8 ÷ 2.7"]},
+  id:{s:"Pada suatu saat, tongkat setinggi 1,8 m membayang 2,7 m. Pohon membayang 15 m pada saat yang sama.", q:"Berapa tinggi pohon itu?", k:"k = 2/3 (tinggi ÷ bayangan)",
+      st:["Tinggi dan bayangan tumbuh bersama → senilai.","k = 1,8 ÷ 2,7 = 2/3","Pohon: 15 × 2/3 = 10 m","Periksa: 10 ÷ 15 = 2/3 ✓ sama dengan 1,8 ÷ 2,7"]}},
+ {t:"i", ans:24, tol:0.01, stars:3, unit:{en:"days", id:"hari"},
+  en:{s:"A grain store feeds 16 cows for 18 days. Then 4 cows are sold.", q:"How many days does the same feed last for the remaining cows?", k:"k = 288 cow-days",
+      st:["Fewer cows ⇒ feed lasts longer → inverse.","k = 16 × 18 = 288 cow-days","Remaining cows: 16 − 4 = 12","Days = 288 ÷ 12 = 24","Check: 12 × 24 = 288 ✓"]},
+  id:{s:"Gudang pakan cukup untuk 16 sapi selama 18 hari. Kemudian 4 sapi dijual.", q:"Berapa hari pakan yang sama habis untuk sapi yang tersisa?", k:"k = 288 hari-sapi",
+      st:["Sapi lebih sedikit ⇒ pakan lebih awet → berbalik nilai.","k = 16 × 18 = 288 hari-sapi","Sapi tersisa: 16 − 4 = 12","Hari = 288 ÷ 12 = 24","Periksa: 12 × 24 = 288 ✓"]}},
+ {t:"d", ans:256, tol:0.01, stars:3, unit:{en:"m²", id:"m²"},
+  en:{s:"On a house plan, every 1 cm of length represents 2.5 m of real length. A square bedroom measures 6.4 cm × 6.4 cm on the plan.", q:"What is the real floor area of the bedroom? (in m²)", k:"k = 2.5 m per cm (side lengths)",
+      st:["Plan lengths and real lengths grow together → direct.","Real side: 6.4 × 2.5 = 16 m","Area = 16 × 16 = 256 m²","Note: proportion applies to the sides; the area is then computed."]  },
+  id:{s:"Pada denah rumah, setiap 1 cm panjang mewakili 2,5 m panjang sebenarnya. Kamar tidur persegi berukuran 6,4 cm × 6,4 cm pada denah.", q:"Berapa luas lantai kamar sebenarnya? (dalam m²)", k:"k = 2,5 m per cm (panjang sisi)",
+      st:["Panjang denah dan panjang sebenarnya tumbuh bersama → senilai.","Sisi sebenarnya: 6,4 × 2,5 = 16 m","Luas = 16 × 16 = 256 m²","Catatan: perbandingan berlaku pada sisi; luas dihitung setelahnya."]}},
+ {t:"i", ans:9, tol:0.01, stars:3, unit:{en:"hours", id:"jam"},
+  en:{s:"3 pipes fill a tank in 8 hours. All 3 pipes run for 2 hours, then one pipe is closed.", q:"How many MORE hours are needed to finish filling the tank?", k:"k = 24 pipe-hours",
+      st:["Fewer pipes ⇒ more time → inverse.","Total: k = 3 × 8 = 24 pipe-hours","Done in 2 hours: 3 × 2 = 6 → remaining: 24 − 6 = 18","Now 2 pipes run: 18 ÷ 2 = 9 more hours","Check: 6 + 2 × 9 = 24 ✓"]},
+  id:{s:"3 pipa mengisi tangki dalam 8 jam. Ketiga pipa mengalir 2 jam, lalu satu pipa ditutup.", q:"Berapa JAM LAGI yang dibutuhkan untuk menyelesaikan pengisian tangki?", k:"k = 24 pipa-jam",
+      st:["Pipa lebih sedikit ⇒ waktu lebih lama → berbalik nilai.","Total: k = 3 × 8 = 24 pipa-jam","Selesai dalam 2 jam: 3 × 2 = 6 → sisa: 24 − 6 = 18","Sekarang 2 pipa mengalir: 18 ÷ 2 = 9 jam lagi","Periksa: 6 + 2 × 9 = 24 ✓"]}},
+ {t:"d", ans:1575000, tol:1, stars:3, unit:{en:"IDR", id:"IDR"},
+  en:{s:"£1 exchanges for $1.25, and $1 exchanges for IDR 15,750.", q:"How many IDR is £80 worth?", k:"rate chain: £ → $ → IDR",
+      st:["Each exchange is direct — chain them.","£80 → $: 80 × 1.25 = $100","$100 → IDR: 100 × 15,750 = IDR 1,575,000","Check: 80 × 1.25 × 15,750 = 1,575,000 ✓"]},
+  id:{s:"£1 dikonversi menjadi $1,25, dan $1 dikonversi menjadi IDR 15.750.", q:"Berapa nilai £80 dalam IDR?", k:"rantai kurs: £ → $ → IDR",
+      st:["Setiap konversi bersifat senilai — rantikan.","£80 → $: 80 × 1,25 = $100","$100 → IDR: 100 × 15.750 = IDR 1.575.000","Periksa: 80 × 1,25 × 15.750 = 1.575.000 ✓"]}},
+ {t:"i", ans:9, tol:0.01, stars:3, unit:{en:"friends", id:"teman"},
+  en:{s:"A prize of £180 is shared equally among a group of friends. When 3 more people join the group, each person's share drops by £5.", q:"How many friends were in the original group?", k:"k = £180 (the fixed prize)",
+      st:["More people ⇒ smaller share → inverse.","Call the original number n: 180/n − 180/(n+3) = 5","Multiply by n(n+3): 180(n+3) − 180n = 5n(n+3) → 540 = 5n² + 15n → n² + 3n − 108 = 0","(n + 12)(n − 9) = 0 → n = 9 friends","Check: 180 ÷ 9 = £20, 180 ÷ 12 = £15, and 20 − 15 = 5 ✓"]},
+  id:{s:"Hadiah £180 dibagi rata kepada sekelompok teman. Saat 3 orang bergabung, bagian tiap orang turun £5.", q:"Berapa banyak teman pada kelompok semula?", k:"k = £180 (hadiah tetap)",
+      st:["Orang lebih banyak ⇒ bagian lebih kecil → berbalik nilai.","Misal banyaknya semula n: 180/n − 180/(n+3) = 5","Kalikan n(n+3): 180(n+3) − 180n = 5n(n+3) → 540 = 5n² + 15n → n² + 3n − 108 = 0","(n + 12)(n − 9) = 0 → n = 9 teman","Periksa: 180 ÷ 9 = £20, 180 ÷ 12 = £15, dan 20 − 15 = 5 ✓"]}},
+ {t:"d", ans:7, tol:0.01, stars:3, unit:{en:"litres", id:"liter"},
+  en:{s:"Wall paint covers 20 m² per wall per coat from one 2.5-litre can. A wall is 7 m by 4 m and needs 2 coats.", q:"How many litres of paint are needed in total?", k:"k = 8 m² per litre per coat",
+      st:["Area covered grows with litres → direct (three steps).","Wall area: 7 × 4 = 28 m²; two coats → 28 × 2 = 56 m² to paint","Per litre per coat: 20 ÷ 2.5 = 8 m²","Litres: 56 ÷ 8 = 7 litres"]},
+  id:{s:"Cat dinding menutup 20 m² dinding per lapis dari satu kaleng 2,5 liter. Dinding berukuran 7 m × 4 m dan perlu 2 lapis.", q:"Berapa liter cat yang dibutuhkan seluruhnya?", k:"k = 8 m² per liter per lapis",
+      st:["Luas yang tertutup bertambah seiring liter cat → senilai (tiga langkah).","Luas dinding: 7 × 4 = 28 m²; dua lapis → 28 × 2 = 56 m²","Per liter per lapis: 20 ÷ 2,5 = 8 m²","Liter: 56 ÷ 8 = 7 liter"]}},
+ {t:"i", ans:37.5, tol:0.01, stars:3, unit:{en:"minutes", id:"menit"},
+  en:{s:"A train travels at 72 km/h and takes 25 minutes for a journey.", q:"How long would the same journey take at 48 km/h? (in minutes)", k:"k = 1800 (km/h × min)",
+      st:["Slower speed ⇒ longer time → inverse.","k = 72 × 25 = 1800","Time = 1800 ÷ 48 = 37.5 minutes","Check: 48 × 37.5 = 1800 ✓ (distance stays 30 km)"]},
+  id:{s:"Kereta melaju 72 km/jam dan menempuh perjalanan dalam 25 menit.", q:"Berapa lama perjalanan yang sama dengan kecepatan 48 km/jam? (dalam menit)", k:"k = 1800 (km/jam × menit)",
+      st:["Kecepatan lebih lambat ⇒ waktu lebih lama → berbalik nilai.","k = 72 × 25 = 1800","Waktu = 1800 ÷ 48 = 37,5 menit","Periksa: 48 × 37,5 = 1800 ✓ (jarak tetap 30 km)"]}},
+ {t:"d", ans:1.15, tol:0.01, stars:3, unit:{en:"km", id:"km"},
+  en:{s:"A map is drawn to scale 1 : 25,000. Two towns are 4.6 cm apart on the map.", q:"What is the real distance between them, in km?", k:"k = 25,000 cm per cm",
+      st:["Map and real distances grow together → direct.","Real: 4.6 × 25,000 = 115,000 cm","Convert: 115,000 cm = 1,150 m = 1.15 km","Check: 1.15 km ÷ 4.6 cm = 0.25 km per cm = 25,000 cm ✓"]},
+  id:{s:"Peta digambar dengan skala 1 : 25.000. Jarak dua kota pada peta 4,6 cm.", q:"Berapa jarak sebenarnya, dalam km?", k:"k = 25.000 cm per cm",
+      st:["Jarak peta dan jarak sebenarnya tumbuh bersama → senilai.","Sebenarnya: 4,6 × 25.000 = 115.000 cm","Konversi: 115.000 cm = 1.150 m = 1,15 km","Periksa: 1,15 km ÷ 4,6 cm = 0,25 km per cm = 25.000 cm ✓"]}},
+ {t:"i", ans:6, tol:0.01, stars:3, unit:{en:"workers", id:"pekerja"},
+  en:{s:"A contractor plans the job for 18 workers working 40 days.", q:"To finish in exactly 30 days, how many MORE workers are needed?", k:"k = 720 worker-days",
+      st:["More workers ⇒ fewer days → inverse.","k = 18 × 40 = 720 worker-days","Workers for 30 days: 720 ÷ 30 = 24","Extra workers: 24 − 18 = 6 more","Check: 24 × 30 = 720 ✓"]},
+  id:{s:"Seorang kontraktor merencanakan pekerjaan untuk 18 pekerja selama 40 hari.", q:"Agar selesai tepat dalam 30 hari, berapa TAMBAHAN pekerja yang dibutuhkan?", k:"k = 720 hari-pekerja",
+      st:["Pekerja lebih banyak ⇒ hari lebih sedikit → berbalik nilai.","k = 18 × 40 = 720 hari-pekerja","Pekerja untuk 30 hari: 720 ÷ 30 = 24","Pekerja tambahan: 24 − 18 = 6 orang","Periksa: 24 × 30 = 720 ✓"]}},
+ {t:"d", ans:50, tol:0.01, stars:3, unit:{en:"books", id:"buku"},
+  en:{s:"12 identical books weigh 3.6 kg in total. A shelf can hold at most 15 kg.", q:"How many books can the shelf hold?", k:"k = 0.3 kg per book",
+      st:["Weight grows with the number of books → direct (used backwards).","k = 3.6 ÷ 12 = 0.3 kg per book","Books: 15 ÷ 0.3 = 50","Check: 50 × 0.3 = 15 ✓ exactly the limit"]},
+  id:{s:"12 buku identik beratnya 3,6 kg. Sebuah rak hanya mampu menahan maksimal 15 kg.", q:"Berapa banyak buku yang dapat ditampung rak itu?", k:"k = 0,3 kg per buku",
+      st:["Berat bertambah seiring banyaknya buku → senilai (dipakai terbalik).","k = 3,6 ÷ 12 = 0,3 kg per buku","Buku: 15 ÷ 0,3 = 50","Periksa: 50 × 0,3 = 15 ✓ tepat batas rak"]}},
+ {t:"i", ans:5.25, tol:0.01, stars:3, unit:{en:"hours", id:"jam"},
+  en:{s:"6 cooks need 3.5 hours to prepare a banquet. On the day, only 4 cooks are available.", q:"How long will the preparation take? (in hours)", k:"k = 21 cook-hours",
+      st:["Fewer cooks ⇒ more time → inverse.","k = 6 × 3.5 = 21 cook-hours","Time = 21 ÷ 4 = 5.25 hours","Check: 4 × 5.25 = 21 ✓ (5.25 h = 5 h 15 min)"]},
+  id:{s:"6 juru masak membutuhkan 3,5 jam untuk menyiapkan jamuan. Pada hari-H hanya 4 juru masak yang hadir.", q:"Berapa lama persiapan itu akan berlangsung? (dalam jam)", k:"k = 21 jam-juru-masak",
+      st:["Juru masak lebih sedikit ⇒ waktu lebih lama → berbalik nilai.","k = 6 × 3,5 = 21 jam-kerja juru masak","Waktu = 21 ÷ 4 = 5,25 jam","Periksa: 4 × 5,25 = 21 ✓ (5,25 jam = 5 jam 15 menit)"]}},
+ {t:"d", ans:1, tol:0.01, stars:3, unit:{en:"£", id:"£"},
+  en:{s:"Shop A charges £4.50 for 150 photocopies. Shop B charges £5.60 for 200 copies.", q:"How much is saved by buying 500 copies from the cheaper shop instead of the dearer one?", k:"A: £0.03 · B: £0.028 per copy",
+      st:["Cost grows with copies → direct; compare the unit rates.","Shop A: 4.50 ÷ 150 = £0.03 per copy; Shop B: 5.60 ÷ 200 = £0.028 per copy → B is cheaper","500 copies: A = 0.03 × 500 = £15.00, B = 0.028 × 500 = £14.00","Saving: 15.00 − 14.00 = £1.00"]},
+  id:{s:"Toko A mengenakan £4,50 untuk 150 salinan fotokopi. Toko B mengenakan £5,60 untuk 200 salinan.", q:"Berapa penghematan jika membeli 500 salinan di toko yang lebih murah dibanding yang lebih mahal?", k:"A: £0,03 · B: £0,028 per salinan",
+      st:["Biaya bertambah seiring salinan → senilai; bandingkan laju satuannya.","Toko A: 4,50 ÷ 150 = £0,03 per salinan; Toko B: 5,60 ÷ 200 = £0,028 per salinan → B lebih murah","500 salinan: A = 0,03 × 500 = £15,00, B = 0,028 × 500 = £14,00","Hemat: 15,00 − 14,00 = £1,00"]}},
+ {t:"i", ans:9, tol:0.01, stars:3, unit:{en:"passengers", id:"penumpang"},
+  en:{s:"A private hire bus charges one fixed total fare for a trip. With 7 passengers, each pays £9.", q:"How many passengers are on board when each pays £7?", k:"k = £63 (the fixed fare)",
+      st:["More passengers ⇒ smaller share each → inverse.","k = 7 × 9 = £63","Passengers = 63 ÷ 7 = 9","Check: 9 × 7 = 63 ✓"]},
+  id:{s:"Sebuah bus sewaan menetapkan satu tarif total tetap untuk perjalanan. Dengan 7 penumpang, tiap orang membayar £9.", q:"Berapa banyak penumpang di dalam bus jika tiap orang membayar £7?", k:"k = £63 (tarif tetap)",
+      st:["Penumpang lebih banyak ⇒ bagian tiap orang lebih kecil → berbalik nilai.","k = 7 × 9 = £63","Penumpang = 63 ÷ 7 = 9","Periksa: 9 × 7 = 63 ✓"]}},
+ {t:"d", ans:16, tol:0.01, stars:3, unit:{en:"people", id:"orang"},
+  en:{s:"A recipe uses 450 g of rice to serve 6 people. A bag contains 1.2 kg of rice.", q:"How many people can be served with the whole bag?", k:"k = 75 g per person",
+      st:["Rice grows with the number of people → direct (used backwards).","k = 450 ÷ 6 = 75 g per person","Bag: 1.2 kg = 1,200 g","People: 1,200 ÷ 75 = 16","Check: 16 × 75 = 1,200 ✓"]},
+  id:{s:"Sebuah resep memakai 450 g beras untuk 6 orang. Sebuah kantong berisi 1,2 kg beras.", q:"Berapa orang yang dapat dilayani dengan seluruh kantong itu?", k:"k = 75 g per orang",
+      st:["Beras bertambah seiring banyaknya orang → senilai (dipakai terbalik).","k = 450 ÷ 6 = 75 g per orang","Kantong: 1,2 kg = 1.200 g","Orang: 1.200 ÷ 75 = 16","Periksa: 16 × 75 = 1.200 ✓"]}},
+ {t:"i", ans:2, tol:0.01, stars:3, unit:{en:"", id:""},
+  en:{s:"A table shows: x = 2, 4, 6 and y = 9, 4.5, 3.", q:"Decide the type first, then find y when x = 9.", k:"k = 18 (x × y constant → inverse)",
+      st:["Test both: x × y = 18, 18, 18 (constant) but y ÷ x changes → inverse.","y = k ÷ x = 18 ÷ 9 = 2","Check: 9 × 2 = 18 ✓ fits the constant","(Direct would need y ÷ x constant — it is not: 4.5 vs 2.25.)"]},
+  id:{s:"Sebuah tabel menunjukkan: x = 2, 4, 6 dan y = 9; 4,5; 3.", q:"Tentukan jenisnya dulu, lalu cari y saat x = 9.", k:"k = 18 (x × y tetap → berbalik nilai)",
+      st:["Uji keduanya: x × y = 18, 18, 18 (tetap) tetapi y ÷ x berubah → berbalik nilai.","y = k ÷ x = 18 ÷ 9 = 2","Periksa: 9 × 2 = 18 ✓ sesuai konstanta","(Senilai butuh y ÷ x tetap — ternyata tidak: 4,5 vs 2,25.)"]}},
+ {t:"d", ans:60, tol:0.01, stars:3, unit:{en:"", id:""},
+  en:{s:"A table shows: x = 3, 6, 9 and y = 15, 30, 45.", q:"Decide the type first, then find y when x = 12.", k:"k = 5 (y ÷ x constant → direct)",
+      st:["Test both: y ÷ x = 5, 5, 5 (constant) but x × y changes → direct.","y = k × x = 5 × 12 = 60","Check: 60 ÷ 12 = 5 ✓ fits the constant","(Inverse would need x × y constant — it is not: 45 vs 135.)"]},
+  id:{s:"Sebuah tabel menunjukkan: x = 3, 6, 9 dan y = 15, 30, 45.", q:"Tentukan jenisnya dulu, lalu cari y saat x = 12.", k:"k = 5 (y ÷ x tetap → senilai)",
+      st:["Uji keduanya: y ÷ x = 5, 5, 5 (tetap) tetapi x × y berubah → senilai.","y = k × x = 5 × 12 = 60","Periksa: 60 ÷ 12 = 5 ✓ sesuai konstanta","(Berbalik nilai butuh x × y tetap — ternyata tidak: 45 vs 135.)"]}},
+ {t:"i", ans:40, tol:0.01, stars:3, unit:{en:"minutes", id:"menit"},
+  en:{s:"4 taps need 3 hours to fill a swimming pool. All 4 taps run for 2 hours, and then 2 more taps are opened.", q:"How many more MINUTES are needed to finish filling the pool?", k:"k = 12 tap-hours",
+      st:["More taps ⇒ less time → inverse.","Total: k = 4 × 3 = 12 tap-hours","Done in 2 hours: 4 × 2 = 8 → remaining: 12 − 8 = 4 tap-hours","Now 6 taps run: 4 ÷ 6 hours = 2/3 h = 40 minutes","Check: 8 + 6 × (2/3) = 12 ✓"]},
+  id:{s:"4 keran membutuhkan 3 jam untuk mengisi kolam renang. Keempat keran mengalir 2 jam, lalu 2 keran lagi dibuka.", q:"Berapa MENIT lagi yang dibutuhkan untuk menyelesaikan pengisian kolam?", k:"k = 12 keran-jam",
+      st:["Keran lebih banyak ⇒ waktu lebih singkat → berbalik nilai.","Total: k = 4 × 3 = 12 keran-jam","Selesai dalam 2 jam: 4 × 2 = 8 → sisa: 12 − 8 = 4 keran-jam","Sekarang 6 keran mengalir: 4 ÷ 6 jam = 2/3 jam = 40 menit","Periksa: 8 + 6 × (2/3) = 12 ✓"]}},
+ {t:"d", ans:168, tol:0.01, stars:3, unit:{en:"km", id:"km"},
+  en:{s:"A train covers 54 km in 45 minutes at a constant speed.", q:"How far does it travel in 2 hours 20 minutes?", k:"k = 1.2 km per minute",
+      st:["Distance grows with time → direct; work in minutes.","k = 54 ÷ 45 = 1.2 km per minute","2 h 20 min = 140 minutes","Distance: 1.2 × 140 = 168 km","Check: 168 ÷ 140 = 1.2 ✓ (that is 72 km/h)"]},
+  id:{s:"Kereta menempuh 54 km dalam 45 menit dengan kecepatan tetap.", q:"Berapa jarak yang ditempuh dalam 2 jam 20 menit?", k:"k = 1,2 km per menit",
+      st:["Jarak bertambah seiring waktu → senilai; hitung dalam menit.","k = 54 ÷ 45 = 1,2 km per menit","2 jam 20 menit = 140 menit","Jarak: 1,2 × 140 = 168 km","Periksa: 168 ÷ 140 = 1,2 ✓ (artinya 72 km/jam)"]}},
+ {t:"i", ans:37.5, tol:0.01, stars:3, unit:{en:"pages/day", id:"halaman/hari"},
+  en:{s:"Dewi reads 25 pages a day and needs 12 days to finish a novel. Her book report is due in 8 days.", q:"How many pages a day must she read to finish in 8 days?", k:"k = 300 pages (the novel)",
+      st:["More pages a day ⇒ fewer days → inverse.","k = 25 × 12 = 300 pages","Pages a day = 300 ÷ 8 = 37.5","Check: 37.5 × 8 = 300 ✓"]},
+  id:{s:"Dewi membaca 25 halaman per hari dan membutuhkan 12 hari untuk menyelesaikan sebuah novel. Laporannya dikumpulkan 8 hari lagi.", q:"Berapa halaman per hari yang harus dibaca agar selesai dalam 8 hari?", k:"k = 300 halaman (novelnya)",
+      st:["Halaman per hari lebih banyak ⇒ hari lebih sedikit → berbalik nilai.","k = 25 × 12 = 300 halaman","Halaman per hari = 300 ÷ 8 = 37,5","Periksa: 37,5 × 8 = 300 ✓"]}},
+ {t:"d", ans:1.5, tol:0.01, stars:3, unit:{en:"£", id:"£"},
+  en:{s:"Brand A rice costs £12 for a 5 kg bag. Brand B rice costs £18.60 for an 8 kg bag.", q:"How much is saved by buying 20 kg of the cheaper brand instead of the dearer one?", k:"A: £2.40 · B: £2.325 per kg",
+      st:["Cost grows with weight → direct; compare unit prices.","A: 12 ÷ 5 = £2.40 per kg; B: 18.60 ÷ 8 = £2.325 per kg → B is cheaper","20 kg: A = 2.40 × 20 = £48.00, B = 2.325 × 20 = £46.50","Saving: 48.00 − 46.50 = £1.50"]},
+  id:{s:"Beras Merek A harganya £12 untuk karung 5 kg. Beras Merek B harganya £18,60 untuk karung 8 kg.", q:"Berapa penghematan jika membeli 20 kg merek yang lebih murah dibanding yang lebih mahal?", k:"A: £2,40 · B: £2,325 per kg",
+      st:["Biaya bertambah seiring berat → senilai; bandingkan harga satuan.","A: 12 ÷ 5 = £2,40 per kg; B: 18,60 ÷ 8 = £2,325 per kg → B lebih murah","20 kg: A = 2,40 × 20 = £48,00, B = 2,325 × 20 = £46,50","Hemat: 48,00 − 46,50 = £1,50"]}},
+ {t:"i", ans:6, tol:0.01, stars:3, unit:{en:"days", id:"hari"},
+  en:{s:"Painting a fence takes 2 painters 12 days. They work for 3 days, and then a third painter joins them.", q:"How many more days are needed to finish the fence?", k:"k = 24 painter-days",
+      st:["More painters ⇒ fewer days → inverse.","Total: k = 2 × 12 = 24 painter-days","Done in 3 days: 2 × 3 = 6 → remaining: 24 − 6 = 18","Now 3 painters: 18 ÷ 3 = 6 more days","Check: 6 + 3 × 6 = 24 ✓"]},
+  id:{s:"Mencat sebuah pagar membutuhkan 2 pelukis selama 12 hari. Mereka bekerja 3 hari, lalu satu pelukis ketiga bergabung.", q:"Berapa hari lagi yang dibutuhkan untuk menyelesaikan pagar itu?", k:"k = 24 hari-pelukis",
+      st:["Pelukis lebih banyak ⇒ hari lebih sedikit → berbalik nilai.","Total: k = 2 × 12 = 24 hari-pelukis","Selesai dalam 3 hari: 2 × 3 = 6 → sisa: 24 − 6 = 18","Sekarang 3 pelukis: 18 ÷ 3 = 6 hari lagi","Periksa: 6 + 3 × 6 = 24 ✓"]}},
+ {t:"d", ans:2703, tol:0.01, stars:3, unit:{en:"£", id:"£"},
+  en:{s:"Office rent is £850 per month. The landlord raises it by 6%.", q:"How much rent is paid in total for the next 3 months?", k:"new rent = £901 per month",
+      st:["Monthly rent grows with the number of months → direct; apply the rise first.","New rent: 850 × 1.06 = £901 per month","3 months: 901 × 3 = £2,703","Check: 901 ÷ 1 = 901 ✓ (rent ÷ months is constant)"]},
+  id:{s:"Sewa kantor £850 per bulan. Pemilik menaikkannya 6%.", q:"Berapa total sewa untuk 3 bulan berikutnya?", k:"sewa baru = £901 per bulan",
+      st:["Sewa bulanan bertambah seiring banyaknya bulan → senilai; hitung kenaikan dulu.","Sewa baru: 850 × 1,06 = £901 per bulan","3 bulan: 901 × 3 = £2.703","Periksa: 901 ÷ 1 = 901 ✓ (sewa ÷ bulan tetap)"]}},
+ {t:"i", ans:18, tol:0.01, stars:3, unit:{en:"machines", id:"mesin"},
+  en:{s:"12 machines pack 3,600 boxes in 6 hours.", q:"How many machines are needed to pack the same 3,600 boxes in 4 hours?", k:"k = 72 machine-hours",
+      st:["More machines ⇒ fewer hours → inverse (find the unknown x).","k = 12 × 6 = 72 machine-hours","Machines = 72 ÷ 4 = 18","Check: 18 × 4 = 72 ✓"]},
+  id:{s:"12 mesin mengepak 3.600 kotak dalam 6 jam.", q:"Berapa mesin yang dibutuhkan untuk mengepak 3.600 kotak yang sama dalam 4 jam?", k:"k = 72 jam-mesin",
+      st:["Mesin lebih banyak ⇒ jam lebih sedikit → berbalik nilai (cari x yang tak diketahui).","k = 12 × 6 = 72 jam-mesin","Mesin = 72 ÷ 4 = 18","Periksa: 18 × 4 = 72 ✓"]}},
+ {t:"d", ans:0.5, tol:0.01, stars:3, unit:{en:"litres", id:"liter"},
+  en:{s:"A squash drink is mixed with 1 part concentrate to 4 parts water. A jug holds 2.5 litres of the finished drink.", q:"How many litres of concentrate are in the jug?", k:"k = 0.5 L per 1 part",
+      st:["Concentrate grows with the total volume → direct with ratio reasoning.","Total parts: 1 + 4 = 5 parts","Per part: 2.5 ÷ 5 = 0.5 litres","Concentrate = 1 part = 0.5 litres (water = 2 litres)"]},
+  id:{s:"Minuman sirup dicampur dengan 1 bagian konsentrat dan 4 bagian air. Sebuah teko berisi 2,5 liter minuman jadi.", q:"Berapa liter konsentrat di dalam teko itu?", k:"k = 0,5 L per 1 bagian",
+      st:["Konsentrat bertambah seiring volume total → senilai dengan penalaran rasio.","Total bagian: 1 + 4 = 5 bagian","Per bagian: 2,5 ÷ 5 = 0,5 liter","Konsentrat = 1 bagian = 0,5 liter (air = 2 liter)"]}},
+ {t:"i", ans:4, tol:0.01, stars:3, unit:{en:"days", id:"hari"},
+  en:{s:"A wall takes 3 painters 8 days. For a second, identical wall, 4 painters start the job; after 3 days one painter leaves.", q:"How many more days are needed to finish the second wall?", k:"k = 24 painter-days",
+      st:["Fewer painters ⇒ more days → inverse.","Total: k = 3 × 8 = 24 painter-days","Done in 3 days by 4 painters: 4 × 3 = 12 → remaining: 24 − 12 = 12","Now 3 painters remain: 12 ÷ 3 = 4 more days","Check: 12 + 3 × 4 = 24 ✓"]},
+  id:{s:"Sebuah dinding selesai oleh 3 pelukis dalam 8 hari. Untuk dinding kedua yang identik, 4 pelukis mulai bekerja; setelah 3 hari satu pelukis pergi.", q:"Berapa hari lagi yang dibutuhkan untuk menyelesaikan dinding kedua?", k:"k = 24 hari-pelukis",
+      st:["Pelukis lebih sedikit ⇒ hari lebih banyak → berbalik nilai.","Total: k = 3 × 8 = 24 hari-pelukis","Selesai dalam 3 hari oleh 4 pelukis: 4 × 3 = 12 → sisa: 24 − 12 = 12","Sekarang tersisa 3 pelukis: 12 ÷ 3 = 4 hari lagi","Periksa: 12 + 3 × 4 = 24 ✓"]}},
+ {t:"d", ans:37.8, tol:0.01, stars:3, unit:{en:"£", id:"£"},
+  en:{s:"A car consumes 8 litres of petrol per 100 km. Petrol costs £1.35 per litre.", q:"What is the total fuel cost of a 350 km trip?", k:"k = 8 L per 100 km",
+      st:["Fuel grows with distance → direct, then money → direct again.","Petrol used: 350 ÷ 100 × 8 = 28 litres","Cost: 28 × 1.35 = £37.80","Check: 28 ÷ 350 = 0.08 L per km ✓ (8 L per 100 km)"]},
+  id:{s:"Mobil mengonsumsi 8 liter bensin per 100 km. Harga bensin £1,35 per liter.", q:"Berapa total biaya bensin untuk perjalanan 350 km?", k:"k = 8 L per 100 km",
+      st:["Bahan bakar bertambah seiring jarak → senilai, lalu uang → senilai lagi.","Bensin terpakai: 350 ÷ 100 × 8 = 28 liter","Biaya: 28 × 1,35 = £37,80","Periksa: 28 ÷ 350 = 0,08 L per km ✓ (8 L per 100 km)"]}}
+];
+
+/* ================= I18N ================= */
+function applyLang(){
+  document.querySelectorAll("[data-en]").forEach(el=>{
+    const v = el.getAttribute("data-" + S.lang);
+    if(v !== null) el.innerHTML = v;
+  });
+  document.querySelectorAll("[data-en-ph]").forEach(setPh);
+  $("langBtn").textContent = S.lang === "en" ? "🌐 ID" : "🌐 EN";
+  document.documentElement.lang = S.lang;
+  renderProblem();
+  renderResult();
+  updateThanks();
+  if(S.finaleShown) renderFinale(false);
+  if(S.rating > 0){
+    $("rMsg").textContent = U["r" + S.rating][S.lang];
+    $("rMsg").className = "fb center good";
+  }
+  document.querySelectorAll(".student-name").forEach(el=>{ el.textContent = S.name || "…"; });
+}
+
+/* ================= NAVIGATION ================= */
+function goTo(i){
+  S.idx = Math.max(0, Math.min(N_SLIDES - 1, i));
+  document.querySelectorAll(".slide").forEach((s, j)=> s.classList.toggle("active", j === S.idx));
+  $("progressFill").style.width = ((S.idx + 1) / N_SLIDES * 100) + "%";
+  $("counter").textContent = (S.idx + 1) + " / " + N_SLIDES;
+  document.querySelectorAll(".dot").forEach((d, j)=> d.classList.toggle("on", j === S.idx));
+  $("prevBtn").disabled = S.idx === 0;
+  $("nextBtn").disabled = S.idx === N_SLIDES - 1;
+  const act = document.querySelector(".slide.active");
+  if(act) act.scrollTop = 0;
+  if(S.idx === 5) renderResult();
+}
+function keyNav(e){
+  const t = document.activeElement;
+  const typing = t && (t.tagName === "INPUT" || t.tagName === "TEXTAREA");
+  if(e.key === "ArrowRight" && !typing) goTo(S.idx + 1);
+  else if(e.key === "ArrowLeft" && !typing) goTo(S.idx - 1);
+}
+
+/* ================= COVER ================= */
+function startLesson(){
+  const nm = $("nameInput").value.trim();
+  if(!nm){
+    $("nameErr").style.display = "block";
+    $("nameInput").classList.add("shake");
+    setTimeout(()=> $("nameInput").classList.remove("shake"), 450);
+    return;
+  }
+  $("nameErr").style.display = "none";
+  S.name = nm;
+  document.querySelectorAll(".student-name").forEach(el=>{ el.textContent = nm; });
+  $("hdrName").style.display = "inline-flex";
+  goTo(1);
+}
+
+/* ================= JUMP GRID ================= */
+function buildJump(){
+  const g = $("jumpGrid"); g.innerHTML = "";
+  for(let i = 0; i < 50; i++){
+    const b = document.createElement("button");
+    b.className = "jump" + (i === S.cur ? " cur" : "");
+    b.textContent = i + 1;
+    b.addEventListener("click", ()=>{ S.cur = i; renderProblem(); });
+    g.appendChild(b);
+  }
+}
+function refreshJump(){
+  Array.from($("jumpGrid").children).forEach((b, i)=>{
+    b.className = "jump" + (i === S.cur ? " cur" : "");
+    const r = S.results[i];
+    if(r === "ok") b.classList.add("ok");
+    else if(r === "no") b.classList.add("no");
+    else if(S.typeOk[i]) b.classList.add("tried");
+  });
+}
+
+/* ================= PROBLEM RENDER ================= */
+function renderProblem(){
+  const p = PROBLEMS[S.cur], t = p[S.lang];
+  $("pCount").textContent = U.problem[S.lang] + " " + (S.cur + 1) + " " + U.of[S.lang] + " 50";
+  $("pStars").textContent = "★".repeat(p.stars) + "☆".repeat(3 - p.stars);
+  $("pHot").classList.toggle("hidden", S.cur < 20);
+  $("pStory").textContent = t.s;
+  $("pQuestion").textContent = t.q;
+  $("pUnit").textContent = p.unit[S.lang];
+  $("typeQ").textContent = U.typeQ[S.lang];
+  $("ansQ").textContent = U.ansQ[S.lang];
+  // type stage
+  const bD = $("tBtnD"), bI = $("tBtnI");
+  bD.disabled = S.typeOk[S.cur]; bI.disabled = S.typeOk[S.cur];
+  bD.classList.toggle("on", S.typeOk[S.cur] && p.t === "d");
+  bI.classList.toggle("on", S.typeOk[S.cur] && p.t === "i");
+  $("typeFb").textContent = "";
+  $("typeFb").className = "fb";
+  // answer stage
+  $("pAnsRow").classList.toggle("hidden", !S.typeOk[S.cur]);
+  $("pAns").value = S.answers[S.cur];
+  const solved = S.results[S.cur] === "ok";
+  $("pAns").disabled = solved;
+  $("pCheck").disabled = solved;
+  $("pFb").textContent = ""; $("pFb").className = "fb";
+  if(solved){
+    $("pFb").textContent = U.correct[S.lang];
+    $("pFb").className = "fb good";
+    showSolution(false);
+  } else if(S.ansTries[S.cur] > 0){
+    $("pFb").textContent = S.ansTries[S.cur] >= 2 ? U.tryAgain2[S.lang] : U.tryAgain[S.lang];
+    $("pFb").className = "fb bad";
+  }
+  $("pSol").classList.add("hidden");
+  $("pPrev").disabled = S.cur === 0;
+  $("pNext").disabled = S.cur === 49;
+  refreshJump();
+  updateChips();
+}
+
+/* ================= TYPE GATE ================= */
+function checkType(val){
+  const p = PROBLEMS[S.cur];
+  if(S.typeOk[S.cur]) return;
+  const fb = $("typeFb");
+  if(val === p.t){
+    S.typeOk[S.cur] = true;
+    fb.textContent = p.t === "d" ? U.typeOkD[S.lang] : U.typeOkI[S.lang];
+    fb.className = "fb good";
+    $("tBtnD").disabled = true; $("tBtnI").disabled = true;
+    $("tBtnD").classList.toggle("on", p.t === "d");
+    $("tBtnI").classList.toggle("on", p.t === "i");
+    $("pAnsRow").classList.remove("hidden");
+    $("pAns").focus();
+    refreshJump();
+    burstAt(val === "d" ? $("tBtnD") : $("tBtnI"));
+  } else {
+    S.typeTries[S.cur]++;
+    fb.textContent = U.typeNo[S.lang];
+    fb.className = "fb bad";
+    const b = val === "d" ? $("tBtnD") : $("tBtnI");
+    b.classList.add("shake");
+    setTimeout(()=> b.classList.remove("shake"), 450);
+  }
+}
+
+/* ================= SOLUTION ================= */
+function showSolution(byUser){
+  const p = PROBLEMS[S.cur], t = p[S.lang];
+  $("pKLine").innerHTML = "<span class='hl-k'>" + U.kLine[S.lang] + ": " + t.k + "</span>";
+  $("pSolBody").innerHTML = t.st.map(s => "<li>" + s + "</li>").join("");
+  $("pSol").classList.remove("hidden");
+  if(byUser) S.seen[S.cur] = true;
+}
+
+/* ================= ANSWER CHECK ================= */
+function updateChips(){
+  $("scoreChip").textContent = tpl(U.scoreChip[S.lang], {c: okCount()});
+  $("progChip").textContent = tpl(U.progChip[S.lang], {a: attCount()});
+  renderResult();
+}
+function renderResult(){
+  const pct = pctScore();
+  $("resScore").textContent = pct === null ? "—" : pct;
+  $("resOk").textContent = okCount();
+  $("resAtt").textContent = attCount();
+  $("resLeft").textContent = 50 - attCount();
+  const m = $("resMsg");
+  if(attCount() === 0){
+    m.textContent = tpl(U.resZero[S.lang], {n: S.name || "friend"});
+    m.className = "banner mid";
+  } else {
+    const key = pct >= 85 ? "resT1" : pct >= 70 ? "resT2" : pct >= 50 ? "resT3" : "resT4";
+    m.textContent = tpl(U[key][S.lang], {n: S.name || "friend", s: pct});
+    m.className = "banner" + (pct >= 85 ? "" : " mid");
+  }
+}
+function updateThanks(){
+  const pct = pctScore();
+  $("thanksScore").textContent = tpl(U.yourScorePct[S.lang], {s: pct === null ? "—" : pct});
+}
+function checkAnswer(){
+  const p = PROBLEMS[S.cur];
+  if(S.results[S.cur] === "ok"){
+    $("pFb").textContent = U.alreadyOk[S.lang];
+    $("pFb").className = "fb info";
+    return;
+  }
+  const raw = $("pAns").value;
+  S.answers[S.cur] = raw;
+  const v = parseNum(raw);
+  if(isNaN(v)){
+    $("pFb").textContent = U.empty[S.lang];
+    $("pFb").className = "fb bad";
+    $("pAns").classList.add("shake");
+    setTimeout(()=> $("pAns").classList.remove("shake"), 450);
+    return;
+  }
+  S.ansTries[S.cur]++;
+  if(S.results[S.cur] === null) S.results[S.cur] = "no";   // attempted from now on
+  if(Math.abs(v - p.ans) <= p.tol){
+    S.results[S.cur] = "ok";
+    $("pFb").textContent = U.correct[S.lang];
+    $("pFb").className = "fb good";
+    $("pAns").disabled = true; $("pCheck").disabled = true;
+    showSolution(false);
+    refreshJump(); updateChips();
+    burstAt($("pCheck"));
+    if(okCount() === 50){
+      S.finaleShown = true;
+      renderFinale(true);
+    }
+  } else {
+    $("pFb").textContent = S.ansTries[S.cur] >= 2 ? U.tryAgain2[S.lang] : U.tryAgain[S.lang];
+    $("pFb").className = "fb bad";
+    refreshJump();
+    updateChips();
+  }
+}
+function renderFinale(withRain){
+  const f = $("finale");
+  f.classList.remove("hidden");
+  f.textContent = U.finale50[S.lang];
+  f.className = "banner";
+  if(withRain) rain();
+}
+function resetQuiz(){
+  S.cur = 0;
+  S.results = Array(50).fill(null);
+  S.typeOk = Array(50).fill(false);
+  S.ansTries = Array(50).fill(0);
+  S.typeTries = Array(50).fill(0);
+  S.seen = Array(50).fill(false);
+  S.answers = Array(50).fill("");
+  S.finaleShown = false;
+  $("finale").classList.add("hidden");
+  renderProblem();
+}
+
+/* ================= CONFETTI ================= */
+const cvs = $("confetti"), cx = cvs.getContext("2d");
+let parts = [], rafId = null;
+const COLORS = ["#22d3ee", "#a78bfa", "#f472b6", "#34d399", "#fbbf24", "#f87171"];
+function sizeCvs(){ cvs.width = window.innerWidth; cvs.height = window.innerHeight; }
+function burstAt(el){
+  const r = el.getBoundingClientRect();
+  burst(r.left + r.width / 2, r.top + r.height / 2, 90);
+}
+function burst(x, y, n){
+  for(let i = 0; i < n; i++) parts.push({x: x, y: y, vx: (Math.random() - 0.5) * 13, vy: -(3 + Math.random() * 9), g: 0.32, w: 6 + Math.random() * 7, h: 4 + Math.random() * 5, rot: Math.random() * Math.PI * 2, vr: (Math.random() - 0.5) * 0.35, c: COLORS[i % COLORS.length], life: 60 + Math.random() * 40});
+  startLoop();
+}
+function rain(){
+  for(let i = 0; i < 180; i++) parts.push({x: Math.random() * cvs.width, y: -(20 + Math.random() * cvs.height * 0.6), vx: (Math.random() - 0.5) * 1.6, vy: 2 + Math.random() * 3.5, g: 0.045, w: 6 + Math.random() * 7, h: 4 + Math.random() * 5, rot: Math.random() * Math.PI * 2, vr: (Math.random() - 0.5) * 0.2, c: COLORS[i % COLORS.length], life: 220 + Math.random() * 80});
+  startLoop();
+}
+function startLoop(){ if(rafId === null) rafId = requestAnimationFrame(tick); }
+function tick(){
+  cx.clearRect(0, 0, cvs.width, cvs.height);
+  parts = parts.filter(p => p.life > 0 && p.y < cvs.height + 40);
+  for(const p of parts){
+    p.x += p.vx; p.y += p.vy; p.vy += p.g; p.rot += p.vr; p.life--;
+    cx.save(); cx.translate(p.x, p.y); cx.rotate(p.rot);
+    cx.globalAlpha = Math.min(1, p.life / 30);
+    cx.fillStyle = p.c; cx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+    cx.restore();
+  }
+  if(parts.length) rafId = requestAnimationFrame(tick);
+  else { rafId = null; cx.clearRect(0, 0, cvs.width, cvs.height); }
+}
+
+/* ================= INIT ================= */
+function init(){
+  const d = $("dots");
+  for(let i = 0; i < N_SLIDES; i++){
+    const b = document.createElement("button");
+    b.className = "dot" + (i === 0 ? " on" : "");
+    b.addEventListener("click", ()=> goTo(i));
+    d.appendChild(b);
+  }
+  buildJump();
+  $("nameErr").style.display = "none";
+
+  $("langBtn").addEventListener("click", ()=>{ S.lang = S.lang === "en" ? "id" : "en"; applyLang(); });
+  $("startBtn").addEventListener("click", startLesson);
+  $("nameInput").addEventListener("keydown", e=>{ if(e.key === "Enter") startLesson(); });
+  $("exDBtn").addEventListener("click", ()=> $("exDSol").classList.remove("hidden"));
+  $("exIBtn").addEventListener("click", ()=> $("exISol").classList.remove("hidden"));
+  $("tBtnD").addEventListener("click", ()=> checkType("d"));
+  $("tBtnI").addEventListener("click", ()=> checkType("i"));
+  $("pCheck").addEventListener("click", checkAnswer);
+  $("pAns").addEventListener("keydown", e=>{ if(e.key === "Enter") checkAnswer(); });
+  $("pSolBtn").addEventListener("click", ()=> showSolution(true));
+  $("pPrev").addEventListener("click", ()=>{ if(S.cur > 0){ S.cur--; renderProblem(); } });
+  $("pNext").addEventListener("click", ()=>{ if(S.cur < 49){ S.cur++; renderProblem(); } });
+  $("resetBtn").addEventListener("click", resetQuiz);
+  $("resBack").addEventListener("click", ()=> goTo(4));
+  document.querySelectorAll(".rchip").forEach((c, i)=> c.addEventListener("click", ()=>{
+    document.querySelectorAll(".rchip").forEach(x=> x.classList.remove("on"));
+    c.classList.add("on"); S.rating = i + 1;
+    $("rMsg").textContent = U["r" + (i + 1)][S.lang];
+    $("rMsg").className = "fb center good";
+  }));
+  $("restartBtn").addEventListener("click", ()=> location.reload());
+  $("prevBtn").addEventListener("click", ()=> goTo(S.idx - 1));
+  $("nextBtn").addEventListener("click", ()=> goTo(S.idx + 1));
+  document.addEventListener("keydown", keyNav);
+  window.addEventListener("resize", ()=> sizeCvs());
+
+  sizeCvs();
+  applyLang();
+  goTo(0);
+}
+init();
+</script>
+</body>
+</html>
